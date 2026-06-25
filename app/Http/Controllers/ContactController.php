@@ -1,13 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 
-class ContactMessageController extends Controller
+class ContactController extends Controller
 {
+    public function index()
+    {
+        return view('contact.index');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -18,11 +22,10 @@ class ContactMessageController extends Controller
             'message' => 'required|string',
         ]);
 
-        $message = ContactMessage::create($validated);
+        ContactMessage::create($validated);
 
-        return response()->json([
-            'message' => 'Pesan berhasil dikirim.',
-            'data'    => $message,
-        ], 201);
+        return redirect()
+            ->route('contact.index')
+            ->with('success', 'Pesan berhasil dikirim. Terima kasih!');
     }
 }
