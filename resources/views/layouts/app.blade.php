@@ -4,17 +4,172 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SAGIA - PT. Sandi Grup Indonesia')</title>
-    {{-- TODO(frontend): tambahkan CSS/asset sesuai desain Figma di sini --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary:       #3b3fcf;
+            --primary-fg:    #ffffff;
+            --bg:            #ffffff;
+            --fg:            #1a1a2e;
+            --muted:         #6b7280;
+            --secondary:     #f4f4f8;
+            --card:          #ffffff;
+            --border:        #e5e7eb;
+            --radius:        0.625rem;
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+        h1,h2,h3,h4 { font-family: 'Poppins', sans-serif; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ── NAVBAR ── */
+        .navbar-wrap {
+            position: sticky; top: 0; z-index: 50; width: 100%;
+            padding: 0.75rem 1rem;
+        }
+        .navbar {
+            max-width: 72rem; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(244,244,248,0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            padding: 0.6rem 1.5rem;
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 0.5rem; }
+        .navbar-brand img { width: 32px; height: 32px; object-fit: contain; }
+        .navbar-brand span { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--primary); }
+        .navbar-nav { display: flex; gap: 2rem; }
+        .navbar-nav a { font-size: 0.875rem; font-weight: 500; color: rgba(26,26,46,0.75); transition: color 0.2s; }
+        .navbar-nav a:hover { color: var(--primary); }
+        .navbar-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; }
+        .mobile-nav { display: none; max-width: 72rem; margin: 0.5rem auto 0; background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+        .mobile-nav a { display: block; padding: 0.625rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(26,26,46,0.75); transition: background 0.2s, color 0.2s; }
+        .mobile-nav a:hover { background: var(--secondary); color: var(--primary); }
+        .mobile-nav.open { display: block; }
+
+        /* ── FOOTER ── */
+        footer { border-top: 1px solid var(--border); background: var(--bg); }
+        .footer-inner { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem; display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; }
+        .footer-brand h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem; }
+        .footer-brand p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); max-width: 22rem; }
+        .footer-links { display: grid; grid-template-columns: repeat(3, auto); gap: 2.5rem; }
+        .footer-col h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .footer-col a, .footer-col li { font-size: 0.875rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; list-style: none; }
+        .footer-col a:hover { color: var(--primary); }
+        .footer-socials { display: flex; gap: 0.75rem; }
+        .footer-copy { border-top: 1px solid var(--border); padding: 1rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+
+        /* ── UTILITIES ── */
+        .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+        .section { padding: 4rem 0; }
+        .section-dark { background: var(--primary); color: var(--primary-fg); }
+
+        @media (max-width: 768px) {
+            .navbar-nav { display: none; }
+            .navbar-toggle { display: flex; }
+            .footer-links { grid-template-columns: repeat(2, auto); }
+        }
+        @media (max-width: 480px) {
+            .footer-inner { flex-direction: column; }
+            .footer-links { grid-template-columns: 1fr; }
+        }
+    </style>
+    @yield('styles')
 </head>
 <body>
 
-    {{-- TODO(frontend): Navbar (Media, About, Contact Us, Bisnis Kami, Ruang Bisnis, Visi & Misi) --}}
+{{-- NAVBAR --}}
+<div class="navbar-wrap">
+    <div class="navbar">
+        <a href="{{ route('home') }}" class="navbar-brand">
+            <img src="{{ asset('images/sagia-logo.png') }}" alt="SAGIA logo">
+            <span>SAGIA</span>
+        </a>
+        <nav class="navbar-nav">
+            <a href="{{ route('home') }}">Beranda</a>
+            <a href="{{ route('about') }}">About</a>
+            <a href="{{ route('business-sectors.index') }}">Layanan</a>
+            <a href="{{ route('contact.index') }}">Contact Us</a>
+        </nav>
+        <button class="navbar-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+            <svg id="icon-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg id="icon-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="{{ route('home') }}">Beranda</a>
+        <a href="{{ route('about') }}">About</a>
+        <a href="{{ route('business-sectors.index') }}">Layanan</a>
+        <a href="{{ route('contact.index') }}">Contact Us</a>
+    </div>
+</div>
 
-    <main>
-        @yield('content')
-    </main>
+<main>
+    @yield('content')
+</main>
 
-    {{-- TODO(frontend): Footer (Office/Maps, Support/Contact, Social Media) --}}
+{{-- FOOTER --}}
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>PT Sandi Grup Indonesia</h3>
+            <p>Bertumbuh bersama membangun masa depan bersama.</p>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Office</h4>
+                <a href="{{ $companyProfile->maps_url ?? '#' }}">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Maps
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Follow us</h4>
+                <div class="footer-socials">
+                    <a href="{{ $companyProfile->instagram_url ?? '#' }}" aria-label="Instagram">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="{{ $companyProfile->linkedin_url ?? '#' }}" aria-label="LinkedIn">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 11a3 3 0 016 0v5"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us :</h4>
+                <ul>
+                    <li>
+                        <svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 4.18 2 2 0 015.07 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        {{ $companyProfile->phone ?? '00088822' }}
+                    </li>
+                    <li style="margin-top:0.5rem">
+                        <svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        {{ $companyProfile->email ?? 'sagia@gmail.com' }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copy">
+        © {{ date('Y') }} PT Sandi Grup Indonesia. All rights reserved.
+    </div>
+</footer>
 
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mobileNav');
+    const iconMenu = document.getElementById('icon-menu');
+    const iconClose = document.getElementById('icon-close');
+    nav.classList.toggle('open');
+    iconMenu.style.display = nav.classList.contains('open') ? 'none' : 'block';
+    iconClose.style.display = nav.classList.contains('open') ? 'block' : 'none';
+}
+</script>
+@yield('scripts')
 </body>
 </html>
