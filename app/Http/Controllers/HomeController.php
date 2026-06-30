@@ -2,24 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CompanyProfile;
-use App\Models\Vision;
-use App\Models\Mission;
 use App\Models\BusinessSector;
+use App\Models\CompanyProfile;
+use App\Models\Mission;
 use App\Models\Subsidiary;
+use App\Models\Vision;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $companyProfile  = CompanyProfile::first();
-        $vision          = Vision::where('is_active', true)->first();
-        $missions        = Mission::where('is_active', true)->orderBy('order')->get();
+        $companyProfile = CompanyProfile::first();
+        $vision = Vision::where('is_active', true)->first();
+        $missions = Mission::where('is_active', true)->orderBy('order')->get();
         $businessSectors = BusinessSector::where('is_active', true)
             ->orderBy('order')
             ->with('subsidiaries')
             ->get();
-        $subsidiaries    = Subsidiary::where('is_active', true)
+        $subsidiaries = Subsidiary::where('is_active', true)
             ->orderBy('order')
             ->with('sector')
             ->get();

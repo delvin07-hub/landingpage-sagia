@@ -95,6 +95,7 @@
             <a href="{{ route('home') }}">Beranda</a>
             <a href="{{ route('about') }}">About</a>
             <a href="{{ route('business-sectors.index') }}">Layanan</a>
+            <a href="{{ route('portofolio.index') }}">Portofolio</a>
             <a href="{{ route('contact.index') }}">Contact Us</a>
         </nav>
         <button class="navbar-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
@@ -106,6 +107,7 @@
         <a href="{{ route('home') }}">Beranda</a>
         <a href="{{ route('about') }}">About</a>
         <a href="{{ route('business-sectors.index') }}">Layanan</a>
+        <a href="{{ route('portofolio.index') }}">Portofolio</a>
         <a href="{{ route('contact.index') }}">Contact Us</a>
     </div>
 </div>

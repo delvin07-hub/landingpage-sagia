@@ -1,12 +1,23 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\BusinessSectorController as AdminBusinessSectorController;
+use App\Http\Controllers\Admin\CompanyProfileController;
+use App\Http\Controllers\Admin\ContactMessageController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MediaPostController;
+use App\Http\Controllers\Admin\MissionController;
+use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController;
+use App\Http\Controllers\Admin\SubsidiaryController;
+use App\Http\Controllers\Admin\VisionController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BusinessSectorController;
-use App\Http\Controllers\VisionMissionController;
-use App\Http\Controllers\MediaController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MediaController;
+use App\Http\Controllers\PortofolioController;
+use App\Http\Controllers\VisionMissionController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
@@ -21,3 +32,33 @@ Route::get('/media/{slug}', [MediaController::class, 'show'])->name('media.show'
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+Route::get('/portofolio', [PortofolioController::class, 'index'])->name('portofolio.index');
+Route::get('/portofolio/{slug}', [PortofolioController::class, 'show'])->name('portofolio.show');
+
+// ── Auth ────────────────────────────────────────────────────────────────
+Route::get('/admin/login', [LoginController::class, 'create'])->name('admin.login');
+Route::post('/admin/login', [LoginController::class, 'store'])->name('admin.login.store');
+Route::post('/admin/logout', [LoginController::class, 'destroy'])->name('admin.logout');
+
+// ── Admin Dashboard ─────────────────────────────────────────────────────
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('portofolios', AdminPortofolioController::class);
+    Route::resource('media-posts', MediaPostController::class);
+    Route::resource('business-sectors', AdminBusinessSectorController::class);
+    Route::resource('subsidiaries', SubsidiaryController::class);
+
+    Route::get('visions/edit', [VisionController::class, 'edit'])->name('visions.edit');
+    Route::put('visions', [VisionController::class, 'update'])->name('visions.update');
+
+    Route::resource('missions', MissionController::class)->except(['show']);
+
+    Route::get('company-profile/edit', [CompanyProfileController::class, 'edit'])->name('company-profile.edit');
+    Route::put('company-profile', [CompanyProfileController::class, 'update'])->name('company-profile.update');
+
+    Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::get('contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
+    Route::patch('contact-messages/{contactMessage}/mark-as-read', [ContactMessageController::class, 'markAsRead'])->name('contact-messages.mark-as-read');
+});

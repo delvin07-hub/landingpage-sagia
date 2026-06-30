@@ -16,11 +16,11 @@ return new class extends Migration
             $table->longText('content')->nullable();      // Konten lengkap artikel/berita
             $table->string('thumbnail_path')->nullable();
             $table->enum('type', ['news', 'article', 'press_release', 'gallery'])
-                  ->default('news');
+                ->default('news');
             $table->foreignId('author_id')
-                  ->nullable()
-                  ->constrained('users')
-                  ->nullOnDelete();
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
             $table->timestamp('published_at')->nullable();
             $table->boolean('is_published')->default(false);
             $table->timestamps();

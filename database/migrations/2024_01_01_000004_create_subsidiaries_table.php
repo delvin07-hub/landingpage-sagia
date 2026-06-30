@@ -11,9 +11,9 @@ return new class extends Migration
         Schema::create('subsidiaries', function (Blueprint $table) {
             $table->id();
             $table->foreignId('business_sector_id')       // Relasi ke bidang bisnis
-                  ->nullable()
-                  ->constrained('business_sectors')
-                  ->nullOnDelete();
+                ->nullable()
+                ->constrained('business_sectors')
+                ->nullOnDelete();
             $table->string('name');                       // e.g. "Core Media", "San's Farm"
             $table->string('brand_name')->nullable();     // Brand pendek jika ada
             $table->text('description')->nullable();
