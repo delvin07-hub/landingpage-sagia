@@ -31,9 +31,8 @@ class CompanyProfileController extends Controller
             'maps_url' => ['nullable', 'url', 'max:255'],
             'instagram_url' => ['nullable', 'url', 'max:255'],
             'linkedin_url' => ['nullable', 'url', 'max:255'],
-            'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'hero_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'about_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'about_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ]);
 
         $companyProfile = CompanyProfile::firstOrFail();
@@ -43,13 +42,6 @@ class CompanyProfileController extends Controller
                 Storage::disk('public')->delete($companyProfile->logo_path);
             }
             $data['logo_path'] = $request->file('logo')->store('company-profile', 'public');
-        }
-
-        if ($request->hasFile('hero_image')) {
-            if ($companyProfile->hero_image_path) {
-                Storage::disk('public')->delete($companyProfile->hero_image_path);
-            }
-            $data['hero_image_path'] = $request->file('hero_image')->store('company-profile', 'public');
         }
 
         if ($request->hasFile('about_image')) {

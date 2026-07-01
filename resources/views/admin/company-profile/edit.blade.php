@@ -64,31 +64,24 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-3 gap-4 mb-4">
+            <div class="grid grid-cols-2 gap-4 mb-4">
                 <div>
                     <label for="logo" class="block text-sm font-medium text-gray-700 mb-1">Logo</label>
                     @if ($companyProfile->logo_path)
-                        <div class="mb-2"><img src="{{ asset('storage/' . $companyProfile->logo_path) }}" alt="" class="h-16 rounded"></div>
+                        <div class="mb-2"><img src="{{ asset('storage/' . $companyProfile->logo_path) . '?v=' . $companyProfile->updated_at->timestamp }}" alt="" class="h-24 rounded"></div>
                     @endif
                     <input type="file" name="logo" id="logo" class="w-full">
                 </div>
                 <div>
-                    <label for="hero_image" class="block text-sm font-medium text-gray-700 mb-1">Hero Image</label>
-                    @if ($companyProfile->hero_image_path)
-                        <div class="mb-2"><img src="{{ asset('storage/' . $companyProfile->hero_image_path) }}" alt="" class="h-16 rounded"></div>
-                    @endif
-                    <input type="file" name="hero_image" id="hero_image" class="w-full">
-                </div>
-                <div>
                     <label for="about_image" class="block text-sm font-medium text-gray-700 mb-1">About Image</label>
                     @if ($companyProfile->about_image_path)
-                        <div class="mb-2"><img src="{{ asset('storage/' . $companyProfile->about_image_path) }}" alt="" class="h-16 rounded"></div>
+                        <div class="mb-2"><img src="{{ asset('storage/' . $companyProfile->about_image_path) . '?v=' . $companyProfile->updated_at->timestamp }}" alt="" class="h-24 rounded"></div>
                     @endif
                     <input type="file" name="about_image" id="about_image" class="w-full">
                 </div>
             </div>
 
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Simpan</button>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all duration-200 hover:shadow-md active:scale-[0.98]">Simpan</button>
         </form>
     </div>
 @endsection

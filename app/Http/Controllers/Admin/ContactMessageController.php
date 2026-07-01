@@ -28,4 +28,12 @@ class ContactMessageController extends Controller
         return redirect()->route('admin.contact-messages.index')
             ->with('success', 'Pesan ditandai sebagai sudah dibaca.');
     }
+
+    public function destroy(ContactMessage $contactMessage): RedirectResponse
+    {
+        $contactMessage->delete();
+
+        return redirect()->route('admin.contact-messages.index')
+            ->with('success', 'Pesan berhasil dihapus.');
+    }
 }

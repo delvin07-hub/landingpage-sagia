@@ -2,24 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\BusinessSector;
+use App\Models\Subsidiary;
 
 class BusinessSectorController extends Controller
 {
     public function index()
     {
-        $businessSectors = BusinessSector::where('is_active', true)
+        $brands = Subsidiary::where('is_active', true)
             ->orderBy('order')
-            ->with('subsidiaries')
             ->get();
 
-        return view('business-sectors.index', compact('businessSectors'));
+        return view('business-sectors.index', compact('brands'));
     }
 
     public function show($id)
     {
-        $businessSector = BusinessSector::with('subsidiaries')->findOrFail($id);
+        $brand = Subsidiary::findOrFail($id);
 
-        return view('business-sectors.show', compact('businessSector'));
+        return view('business-sectors.show', compact('brand'));
     }
 }

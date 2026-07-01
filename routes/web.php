@@ -1,11 +1,9 @@
 <?php
 
 use App\Http\Controllers\AboutController;
-use App\Http\Controllers\Admin\BusinessSectorController as AdminBusinessSectorController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\MediaPostController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController;
 use App\Http\Controllers\Admin\SubsidiaryController;
@@ -14,7 +12,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BusinessSectorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PortofolioController;
 use App\Http\Controllers\VisionMissionController;
 use Illuminate\Support\Facades\Route;
@@ -26,9 +23,6 @@ Route::get('/bisnis-kami', [BusinessSectorController::class, 'index'])->name('bu
 Route::get('/bisnis-kami/{id}', [BusinessSectorController::class, 'show'])->name('business-sectors.show');
 
 Route::get('/visi-misi', [VisionMissionController::class, 'index'])->name('vision-mission.index');
-
-Route::get('/media', [MediaController::class, 'index'])->name('media.index');
-Route::get('/media/{slug}', [MediaController::class, 'show'])->name('media.show');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
@@ -46,8 +40,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portofolios', AdminPortofolioController::class);
-    Route::resource('media-posts', MediaPostController::class);
-    Route::resource('business-sectors', AdminBusinessSectorController::class);
+    Route::redirect('business-sectors', '/admin')->name('business-sectors.index');
+    Route::redirect('business-sectors/create', '/admin');
+    Route::redirect('business-sectors/{business_sector}/edit', '/admin');
     Route::resource('subsidiaries', SubsidiaryController::class);
 
     Route::get('visions/edit', [VisionController::class, 'edit'])->name('visions.edit');
@@ -61,4 +56,5 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
     Route::get('contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
     Route::patch('contact-messages/{contactMessage}/mark-as-read', [ContactMessageController::class, 'markAsRead'])->name('contact-messages.mark-as-read');
+    Route::delete('contact-messages/{contactMessage}', [ContactMessageController::class, 'destroy'])->name('contact-messages.destroy');
 });

@@ -51,14 +51,23 @@
                     @error('order') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label class="flex items-center mt-6">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
-                        <span class="ml-2 text-sm text-gray-700">Aktif</span>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status Publikasi</label>
+                    <label class="relative inline-flex items-center cursor-pointer gap-3">
+                        <input type="hidden" name="is_active" value="0">
+                        <input type="checkbox" name="is_active" value="1"
+                               class="sr-only peer"
+                               {{ old('is_active', true) ? 'checked' : '' }}>
+                        <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-blue-600 transition-colors"></div>
+                        <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform"></div>
+                        <span class="text-sm text-gray-600 peer-checked:text-blue-600 font-medium">
+                            <span class="peer-checked:hidden">Draft</span>
+                            <span class="hidden peer-checked:inline">Publik</span>
+                        </span>
                     </label>
                 </div>
             </div>
 
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Simpan</button>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all duration-200 hover:shadow-md active:scale-[0.98]">Simpan</button>
         </form>
     </div>
 @endsection

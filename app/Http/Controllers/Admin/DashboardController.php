@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\BusinessSector;
 use App\Models\ContactMessage;
-use App\Models\MediaPost;
 use App\Models\Portofolio;
+use App\Models\Subsidiary;
 
 class DashboardController extends Controller
 {
@@ -14,11 +13,13 @@ class DashboardController extends Controller
     {
         $stats = [
             'portofolios' => Portofolio::count(),
-            'media_posts' => MediaPost::count(),
-            'business_sectors' => BusinessSector::count(),
             'unread_messages' => ContactMessage::where('status', 'unread')->count(),
+            'total_messages' => ContactMessage::count(),
+            'subsidiaries' => Subsidiary::count(),
         ];
 
-        return view('admin.dashboard.index', compact('stats'));
+        $recentMessages = ContactMessage::latest()->take(5)->get();
+
+        return view('admin.dashboard.index', compact('stats', 'recentMessages'));
     }
 }

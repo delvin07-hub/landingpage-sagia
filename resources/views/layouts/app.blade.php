@@ -39,36 +39,59 @@
             backdrop-filter: blur(12px);
             border: 1px solid var(--border);
             border-radius: 9999px;
-            padding: 0.6rem 1.5rem;
+            padding: 0.75rem 1.5rem;
         }
-        .navbar-brand { display: flex; align-items: center; gap: 0.5rem; }
-        .navbar-brand img { width: 32px; height: 32px; object-fit: contain; }
-        .navbar-brand span { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--primary); }
+        .navbar-brand { display: flex; align-items: center; gap: 0.75rem; }
+        .navbar-brand img { width: 32px; height: 32px; object-fit: contain; transform: scale(1.3); transform-origin: left center; }
+        .navbar-brand span { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--primary); }
         .navbar-nav { display: flex; gap: 2rem; }
-        .navbar-nav a { font-size: 0.875rem; font-weight: 500; color: rgba(26,26,46,0.75); transition: color 0.2s; }
+        .navbar-nav a { font-size: 0.95rem; font-weight: 500; padding: 0.4rem 0; color: rgba(26,26,46,0.75); transition: color 0.2s; }
         .navbar-nav a:hover { color: var(--primary); }
+        .navbar-nav .nav-btn {
+            background: var(--primary); color: var(--primary-fg) !important;
+            padding: 0.4rem 1.2rem; border-radius: 9999px;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+        .navbar-nav .nav-btn:hover { background: #2d31b5; transform: scale(1.05); box-shadow: 0 4px 12px rgba(59,63,207,0.35); }
         .navbar-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.4rem; }
         .mobile-nav { display: none; max-width: 72rem; margin: 0.5rem auto 0; background: var(--bg); border: 1px solid var(--border); border-radius: 1rem; padding: 0.75rem; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
         .mobile-nav a { display: block; padding: 0.625rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(26,26,46,0.75); transition: background 0.2s, color 0.2s; }
         .mobile-nav a:hover { background: var(--secondary); color: var(--primary); }
+        .mobile-nav .nav-btn-mobile {
+            background: var(--primary); color: var(--primary-fg) !important;
+            text-align: center; padding: 0.625rem 1rem; border-radius: 9999px;
+            margin-top: 0.25rem; transition: background 0.2s, transform 0.2s;
+        }
+        .mobile-nav .nav-btn-mobile:hover { background: #2d31b5; transform: scale(1.02); }
         .mobile-nav.open { display: block; }
 
         /* ── FOOTER ── */
         footer { border-top: 1px solid var(--border); background: var(--bg); }
-        .footer-inner { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem; display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; }
+        .footer-inner { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
         .footer-brand h3 { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem; }
-        .footer-brand p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); max-width: 22rem; }
-        .footer-links { display: grid; grid-template-columns: repeat(3, auto); gap: 2.5rem; }
-        .footer-col h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; }
+        .footer-brand p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted); max-width: 18rem; }
+        .footer-links { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem; }
+        .footer-col h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.4rem; }
         .footer-col a, .footer-col li { font-size: 0.875rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; list-style: none; }
         .footer-col a:hover { color: var(--primary); }
         .footer-socials { display: flex; gap: 0.75rem; }
-        .footer-copy { border-top: 1px solid var(--border); padding: 1rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+        .footer-copy { border-top: 1px solid var(--border); padding: 0.75rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
 
         /* ── UTILITIES ── */
         .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
         .section { padding: 4rem 0; }
         .section-dark { background: var(--primary); color: var(--primary-fg); }
+
+        /* ── SCROLL ANIMATION ── */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        [data-animate].animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
         @media (max-width: 768px) {
             .navbar-nav { display: none; }
@@ -88,7 +111,7 @@
 <div class="navbar-wrap">
     <div class="navbar">
         <a href="{{ route('home') }}" class="navbar-brand">
-            <img src="{{ asset('images/sagia-logo.png') }}" alt="SAGIA logo">
+            <img src="{{ asset('storage/' . ($companyProfile->logo_path ?? 'images/sagia-logo.png')) }}" alt="SAGIA logo">
             <span>SAGIA</span>
         </a>
         <nav class="navbar-nav">
@@ -96,7 +119,7 @@
             <a href="{{ route('about') }}">About</a>
             <a href="{{ route('business-sectors.index') }}">Layanan</a>
             <a href="{{ route('portofolio.index') }}">Portofolio</a>
-            <a href="{{ route('contact.index') }}">Contact Us</a>
+            <a href="{{ route('contact.index') }}" class="nav-btn">Contact Us</a>
         </nav>
         <button class="navbar-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
             <svg id="icon-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -108,7 +131,7 @@
         <a href="{{ route('about') }}">About</a>
         <a href="{{ route('business-sectors.index') }}">Layanan</a>
         <a href="{{ route('portofolio.index') }}">Portofolio</a>
-        <a href="{{ route('contact.index') }}">Contact Us</a>
+        <a href="{{ route('contact.index') }}" class="nav-btn-mobile">Contact Us</a>
     </div>
 </div>
 
@@ -171,6 +194,20 @@ function toggleMenu() {
     iconMenu.style.display = nav.classList.contains('open') ? 'none' : 'block';
     iconClose.style.display = nav.classList.contains('open') ? 'block' : 'none';
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    var elements = document.querySelectorAll('[data-animate]');
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+                entry.target.style.transitionDelay = '';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    elements.forEach(function (el) { observer.observe(el); });
+});
 </script>
 @yield('scripts')
 </body>

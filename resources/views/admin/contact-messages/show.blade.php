@@ -4,7 +4,10 @@
 
 @section('content')
     <div class="mb-6">
-        <a href="{{ route('admin.contact-messages.index') }}" class="text-blue-600 hover:underline">&larr; Kembali</a>
+        <a href="{{ route('admin.contact-messages.index') }}" class="inline-flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3 py-1.5 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Kembali
+        </a>
         <h1 class="text-2xl font-bold text-gray-800 mt-2">Detail Pesan</h1>
     </div>
 
@@ -50,13 +53,17 @@
             </div>
         </dl>
 
-        @if ($contactMessage->status === 'unread')
-            <div class="mt-6">
+        <div class="mt-6 flex gap-3">
+            @if ($contactMessage->status === 'unread')
                 <form method="POST" action="{{ route('admin.contact-messages.mark-as-read', $contactMessage) }}">
                     @csrf @method('PATCH')
-                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Tandai Sudah Dibaca</button>
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all duration-200 hover:shadow-md active:scale-[0.98]">Tandai Sudah Dibaca</button>
                 </form>
-            </div>
-        @endif
+            @endif
+            <form method="POST" action="{{ route('admin.contact-messages.destroy', $contactMessage) }}" onsubmit="return confirm('Hapus pesan ini?')">
+                @csrf @method('DELETE')
+                <button type="submit" class="bg-red-50 text-red-600 px-4 py-2 rounded-md hover:bg-red-100 transition-all duration-200 text-sm font-medium">Hapus Pesan</button>
+            </form>
+        </div>
     </div>
 @endsection

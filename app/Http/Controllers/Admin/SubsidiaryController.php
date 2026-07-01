@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\BusinessSector;
 use App\Models\Subsidiary;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,27 +13,28 @@ class SubsidiaryController extends Controller
 {
     public function index(): View
     {
-        $subsidiaries = Subsidiary::with('sector')->orderBy('order')->get();
+        $subsidiaries = Subsidiary::orderBy('order')->get();
 
         return view('admin.subsidiaries.index', compact('subsidiaries'));
     }
 
     public function create(): View
     {
-        $businessSectors = BusinessSector::where('is_active', true)->orderBy('order')->get();
-
-        return view('admin.subsidiaries.create', compact('businessSectors'));
+        return view('admin.subsidiaries.create');
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'business_sector_id' => ['required', 'exists:business_sectors,id'],
             'name' => ['required', 'string', 'max:255'],
+            'tagline' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'content' => ['nullable', 'string'],
             'website_url' => ['nullable', 'string', 'max:255'],
+            'instagram_url' => ['nullable', 'string', 'max:255'],
+            'contact_phone' => ['nullable', 'string', 'max:50'],
+            'contact_email' => ['nullable', 'email', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'is_active' => ['boolean'],
             'order' => ['integer', 'min:0'],
         ]);
 
@@ -50,20 +50,21 @@ class SubsidiaryController extends Controller
 
     public function edit(Subsidiary $subsidiary): View
     {
-        $businessSectors = BusinessSector::where('is_active', true)->orderBy('order')->get();
-
-        return view('admin.subsidiaries.edit', compact('subsidiary', 'businessSectors'));
+        return view('admin.subsidiaries.edit', compact('subsidiary'));
     }
 
     public function update(Request $request, Subsidiary $subsidiary): RedirectResponse
     {
         $data = $request->validate([
-            'business_sector_id' => ['required', 'exists:business_sectors,id'],
             'name' => ['required', 'string', 'max:255'],
+            'tagline' => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'content' => ['nullable', 'string'],
             'website_url' => ['nullable', 'string', 'max:255'],
+            'instagram_url' => ['nullable', 'string', 'max:255'],
+            'contact_phone' => ['nullable', 'string', 'max:50'],
+            'contact_email' => ['nullable', 'email', 'max:255'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-            'is_active' => ['boolean'],
             'order' => ['integer', 'min:0'],
         ]);
 

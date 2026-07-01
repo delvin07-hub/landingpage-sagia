@@ -59,11 +59,12 @@
 
 <section class="section">
     <div class="container" style="max-width:48rem">
-        <a href="{{ route('portofolio.index') }}" class="porto-detail-back">
+        <a href="{{ route('portofolio.index') }}" class="porto-detail-back" data-animate>
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
             Kembali ke Portofolio
         </a>
 
+        <div data-animate style="transition-delay:0.1s">
         @if($portofolio->image_path)
             <img class="porto-detail-hero"
                  src="{{ asset('storage/' . $portofolio->image_path) }}"
@@ -71,21 +72,22 @@
         @else
             <div class="porto-detail-hero-placeholder">📁</div>
         @endif
+        </div>
 
-        <h1 class="porto-detail-title">{{ $portofolio->title }}</h1>
+        <h1 class="porto-detail-title" data-animate style="transition-delay:0.2s">{{ $portofolio->title }}</h1>
 
-        <div class="porto-detail-meta">
+        <div class="porto-detail-meta" data-animate style="transition-delay:0.25s">
             <span>{{ $portofolio->created_at->format('d F Y') }}</span>
         </div>
 
         @if($portofolio->description)
-            <div class="porto-detail-body">
+            <div class="porto-detail-body" data-animate style="transition-delay:0.3s">
                 <div style="font-size:1.125rem;color:var(--muted)">{!! $portofolio->description !!}</div>
             </div>
         @endif
 
         @if($portofolio->content)
-            <div class="porto-detail-body">
+            <div class="porto-detail-body" data-animate style="transition-delay:0.35s">
                 {!! $portofolio->content !!}
             </div>
         @endif

@@ -53,15 +53,15 @@
 <section class="section">
     <div class="container">
         <div class="contact-wrap">
-            <h1>Contact Us</h1>
-            <p>Ada pertanyaan atau ingin berkolaborasi? Kirimkan pesan kepada kami.</p>
+            <h1 data-animate>Contact Us</h1>
+            <p data-animate style="transition-delay:0.1s">Ada pertanyaan atau ingin berkolaborasi? Kirimkan pesan kepada kami.</p>
 
             @if(session('success'))
-                <div class="alert-success">{{ session('success') }}</div>
+                <div class="alert-success" data-animate>{{ session('success') }}</div>
             @endif
 
             @if($errors->any())
-                <div class="alert-errors">
+                <div class="alert-errors" data-animate>
                     <strong>Terdapat kesalahan:</strong>
                     <ul>
                         @foreach($errors->all() as $error)
@@ -71,7 +71,7 @@
                 </div>
             @endif
 
-            <form class="form" method="POST" action="{{ route('contact.store') }}">
+            <form class="form" method="POST" action="{{ route('contact.store') }}" data-animate style="transition-delay:0.2s">
                 @csrf
                 <div class="form-group">
                     <label for="name">Nama <span style="color:red">*</span></label>

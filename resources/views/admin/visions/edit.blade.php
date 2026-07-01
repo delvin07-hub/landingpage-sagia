@@ -24,7 +24,7 @@
                 </label>
             </div>
 
-            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">Simpan</button>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all duration-200 hover:shadow-md active:scale-[0.98]">Simpan</button>
         </form>
 
         <hr class="my-6">
@@ -41,10 +41,10 @@
                     <p class="text-sm">{{ $mission->order }}. {{ $mission->content }}</p>
                 </div>
                 <div class="flex gap-2 ml-4">
-                    <a href="{{ route('admin.missions.edit', $mission) }}" class="text-blue-600 text-sm hover:underline">Edit</a>
+                    <a href="{{ route('admin.missions.edit', $mission) }}" class="inline-flex items-center gap-1 bg-blue-50 text-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-100 transition-colors text-xs font-medium">Edit</a>
                     <form method="POST" action="{{ route('admin.missions.destroy', $mission) }}" class="inline" onsubmit="return confirm('Hapus misi ini?')">
                         @csrf @method('DELETE')
-                        <button type="submit" class="text-red-600 text-sm hover:underline">Hapus</button>
+                        <button type="submit" class="inline-flex items-center gap-1 bg-red-50 text-red-600 px-3 py-1.5 rounded-md hover:bg-red-100 transition-colors text-xs font-medium">Hapus</button>
                     </form>
                 </div>
             </div>

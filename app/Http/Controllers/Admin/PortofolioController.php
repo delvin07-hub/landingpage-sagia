@@ -35,6 +35,8 @@ class PortofolioController extends Controller
             'order' => ['integer', 'min:0'],
         ]);
 
+        $data['is_active'] = $request->boolean('is_active');
+
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('portofolios', 'public');
         }
@@ -61,6 +63,8 @@ class PortofolioController extends Controller
             'is_active' => ['boolean'],
             'order' => ['integer', 'min:0'],
         ]);
+
+        $data['is_active'] = $request->boolean('is_active');
 
         if ($request->hasFile('image')) {
             if ($portofolio->image_path) {
