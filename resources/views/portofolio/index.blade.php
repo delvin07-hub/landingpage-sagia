@@ -7,7 +7,8 @@
     .porto-intro h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; }
     .porto-intro p { margin-top: 1.25rem; max-width: 48rem; font-size: 1rem; color: var(--muted); line-height: 1.75; }
 
-    .porto-grid { margin-top: 3rem; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+    .porto-grid { margin-top: 3rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; }
+    .porto-grid > * { flex: 0 0 calc((100% - 2 * 2rem) / 3); }
 
     .porto-card {
         border-radius: 1rem; background: var(--card);
@@ -28,15 +29,20 @@
 
     .porto-card-link { text-decoration: none; color: inherit; display: block; }
 
+    @media (max-width: 1024px) {
+        .porto-grid > * { flex: 0 0 calc((100% - 2rem) / 2); }
+    }
     @media (max-width: 640px) {
-        .porto-grid { grid-template-columns: 1fr; }
+        .porto-grid > * { flex: 0 0 100%; }
     }
 </style>
 @endsection
 
 @section('content')
 
-<section class="section">
+<section class="section section-glow" style="background:linear-gradient(135deg,#f8f9ff 0%,#f0f2ff 50%,#eeeffa 100%);">
+    <div class="deco-blob" style="width:500px;height:500px;background:rgba(59,63,207,0.04);top:-200px;left:-100px;animation:float-slow 14s ease-in-out infinite;"></div>
+    <div class="deco-blob" style="width:350px;height:350px;background:rgba(99,102,241,0.03);bottom:-120px;right:-80px;animation:float-slower 18s ease-in-out infinite;"></div>
     <div class="container porto-intro">
         <h1 data-animate>Portofolio</h1>
         <p data-animate style="transition-delay:0.1s">
@@ -66,7 +72,7 @@
                     </a>
                 </article>
             @empty
-                <p style="grid-column:1/-1;text-align:center;padding:3rem 0;color:var(--muted);">Belum ada portofolio.</p>
+                <p style="text-align:center;padding:3rem 0;color:var(--muted);">Belum ada portofolio.</p>
             @endforelse
         </div>
     </div>

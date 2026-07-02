@@ -72,7 +72,8 @@
         .footer-brand p { margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted); max-width: 18rem; }
         .footer-links { display: grid; grid-template-columns: repeat(3, auto); gap: 1.5rem; }
         .footer-col h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.4rem; }
-        .footer-col a, .footer-col li { font-size: 0.875rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; list-style: none; }
+        .footer-col a, .footer-col li { font-size: 0.875rem; color: var(--muted); list-style: none; }
+        .footer-col a { display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
         .footer-col a:hover { color: var(--primary); }
         .footer-socials { display: flex; gap: 0.75rem; }
         .footer-copy { border-top: 1px solid var(--border); padding: 0.75rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
@@ -81,6 +82,42 @@
         .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
         .section { padding: 4rem 0; }
         .section-dark { background: var(--primary); color: var(--primary-fg); }
+
+        /* ── DECORATIVE EFFECTS ── */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(2deg); }
+            66% { transform: translateY(8px) rotate(-1deg); }
+        }
+        @keyframes float-slower {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(4deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .section-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-glow::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(ellipse at 20% 40%, rgba(59,63,207,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(99,102,241,0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .section-glow > .container { position: relative; z-index: 1; }
+        .deco-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
 
         /* ── SCROLL ANIMATION ── */
         [data-animate] {
@@ -157,25 +194,28 @@
             <div class="footer-col">
                 <h4>Follow us</h4>
                 <div class="footer-socials">
-                    <a href="{{ $companyProfile->instagram_url ?? '#' }}" aria-label="Instagram">
+                    <a href="{{ $companyProfile->instagram_url ?? '#' }}" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:0.4rem;">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                    <a href="{{ $companyProfile->linkedin_url ?? '#' }}" aria-label="LinkedIn">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 11a3 3 0 016 0v5"/></svg>
+                        Instagram
                     </a>
                 </div>
             </div>
+            @php
+                $waNumber = $companyProfile->phone ? '62' . ltrim(preg_replace('/[^0-9]/', '', $companyProfile->phone), '0') : null;
+            @endphp
             <div class="footer-col">
                 <h4>Contact Us :</h4>
                 <ul>
-                    <li>
-                        <svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 4.18 2 2 0 015.07 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                        {{ $companyProfile->phone ?? '00088822' }}
-                    </li>
-                    <li style="margin-top:0.5rem">
-                        <svg width="16" height="16" fill="none" stroke="var(--primary)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        {{ $companyProfile->email ?? 'sagia@gmail.com' }}
-                    </li>
+                    @if($waNumber)
+                        <li><a href="https://wa.me/{{ $waNumber }}" target="_blank" rel="noopener noreferrer">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.86 19.86 0 013.09 4.18 2 2 0 015.07 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                            WhatsApp
+                        </a></li>
+                    @endif
+                    <li><a href="mailto:{{ $companyProfile->email }}">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Email
+                    </a></li>
                 </ul>
             </div>
         </div>

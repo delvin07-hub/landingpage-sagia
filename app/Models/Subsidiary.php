@@ -10,7 +10,7 @@ class Subsidiary extends Model
         'business_sector_id', 'name', 'brand_name', 'tagline',
         'description', 'content', 'logo_path', 'website_url',
         'instagram_url', 'contact_phone', 'contact_email',
-        'order', 'is_active',
+        'whatsapp', 'order', 'is_active',
     ];
 
     public function sector()

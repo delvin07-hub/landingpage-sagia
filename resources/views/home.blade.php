@@ -8,22 +8,46 @@
     .hero {
         background-color: #efefF4;
         background-image: repeating-linear-gradient(135deg, #f2f2f7 0px, #f2f2f7 2px, #e9e9f0 2px, #e9e9f0 60px);
+        position: relative;
+        overflow: hidden;
     }
-    .hero-inner { max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem 7rem; }
+    .hero::after {
+        content: '';
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(59,63,207,0.08) 0%, transparent 60%);
+        pointer-events: none;
+        z-index: 0;
+        transition: background 0.05s;
+    }
+    .hero-inner { max-width: 72rem; margin: 0 auto; padding: 5rem 1.5rem 7rem; position: relative; z-index: 1; }
     .hero h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 800; letter-spacing: -0.04em; color: var(--primary); line-height: 1; }
     .hero-sub { margin-top: 0.25rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
     .hero-desc { margin-top: 1.5rem; max-width: 38rem; font-size: 1.1rem; font-weight: 500; color: rgba(26,26,46,0.75); line-height: 1.7; }
+
+    /* Text stagger */
+    @keyframes letter-in {
+        0% { opacity: 0; transform: translateY(40px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero-letter {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(40px);
+        animation: letter-in 0.6s ease-out forwards;
+    }
 
     /* Intro */
     .intro h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; }
     .intro p { margin-top: 1.25rem; max-width: 48rem; font-size: 1rem; color: var(--muted); line-height: 1.75; }
     .intro-link { margin-top: 1.25rem; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--primary); transition: opacity 0.2s; }
     .intro-link:hover { opacity: 0.75; }
+    .intro-link svg { transition: transform 0.3s ease; }
+    .intro-link:hover svg { transform: translateX(4px); }
 
     /* Businesses */
-    .businesses-grid { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-    .biz-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 1rem; padding: 1.5rem; display: flex; flex-direction: column; transition: transform 0.2s; will-change: transform; backface-visibility: hidden; }
-    .biz-card:hover { transform: translateY(-4px); }
+    .businesses-grid { margin-top: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+    .businesses-grid > * { flex: 0 0 calc((100% - 3 * 1.5rem) / 4); }
+    .biz-card { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 1rem; padding: 1.5rem; display: flex; flex-direction: column; transition: transform 0.3s ease, box-shadow 0.3s ease; will-change: transform; backface-visibility: hidden; }
     .biz-card-header { display: flex; align-items: center; gap: 0.75rem; }
     .biz-initials { width: 44px; height: 44px; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0; }
     .biz-initials.red    { background: rgba(254,226,226,0.3); color: #fca5a5; }
@@ -31,14 +55,15 @@
     .biz-initials.green  { background: rgba(209,250,229,0.3); color: #6ee7b7; }
     .biz-initials.lime   { background: rgba(236,252,203,0.3); color: #bef264; }
     .biz-initials.amber  { background: rgba(254,243,199,0.3); color: #fcd34d; }
-    .biz-logo { width: 44px; height: 44px; border-radius: 0.75rem; object-fit: contain; flex-shrink: 0; background: rgba(255,255,255,0.08); }
+    .biz-logo { width: 56px; height: 56px; border-radius: 0.75rem; object-fit: contain; flex-shrink: 0; background: #ffffff; }
     .biz-name { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: #ffffff; line-height: 1.2; }
     .biz-tagline { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.6); margin-top: 0.1rem; }
-    .biz-desc { margin-top: 1rem; font-size: 0.875rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
-
+    @media (max-width: 1024px) {
+        .businesses-grid > * { flex: 0 0 calc((100% - 1.5rem) / 2); }
+    }
     @media (max-width: 640px) {
         .hero-inner { padding: 3rem 1.5rem 4rem; }
-        .businesses-grid { grid-template-columns: 1fr; }
+        .businesses-grid > * { flex: 0 0 100%; }
     }
 </style>
 @endsection
@@ -47,8 +72,17 @@
 
 {{-- Hero --}}
 <section class="hero">
+    <div class="deco-blob" style="width:500px;height:500px;background:rgba(59,63,207,0.04);top:-200px;left:-100px;animation:float-slow 14s ease-in-out infinite;"></div>
+    <div class="deco-blob" style="width:400px;height:400px;background:rgba(99,102,241,0.03);bottom:-150px;right:-80px;animation:float-slower 18s ease-in-out infinite;"></div>
+    <div class="deco-blob" style="width:250px;height:250px;background:rgba(59,63,207,0.03);top:20%;right:15%;animation:float-slow 12s ease-in-out infinite reverse;"></div>
     <div class="hero-inner">
-        <h1 data-animate>SAGIA</h1>
+        <h1>
+            <span class="hero-letter" style="animation-delay:0s">S</span>
+            <span class="hero-letter" style="animation-delay:0.08s">A</span>
+            <span class="hero-letter" style="animation-delay:0.16s">G</span>
+            <span class="hero-letter" style="animation-delay:0.24s">I</span>
+            <span class="hero-letter" style="animation-delay:0.32s">A</span>
+        </h1>
         <p class="hero-sub" data-animate style="transition-delay:0.1s">PT Sandi Grup Indonesia</p>
         <p class="hero-desc" data-animate style="transition-delay:0.2s">
             Building sustainable business through innovation &amp; collaboration.<br>
@@ -98,9 +132,6 @@
                             @endif
                         </div>
                     </div>
-                    @if($sub->description)
-                        <p class="biz-desc">{{ $sub->description }}</p>
-                    @endif
                 </a>
             @endforeach
         </div>
@@ -109,4 +140,30 @@
 
 @endsection
 
+@section('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var heroEl = document.querySelector('.hero');
+    if (heroEl) {
+        heroEl.addEventListener('mousemove', function (e) {
+            var rect = heroEl.getBoundingClientRect();
+            heroEl.style.setProperty('--mouse-x', ((e.clientX - rect.left) / rect.width * 100) + '%');
+            heroEl.style.setProperty('--mouse-y', ((e.clientY - rect.top) / rect.height * 100) + '%');
+        });
+    }
 
+    var bizCards = document.querySelectorAll('.biz-card');
+    bizCards.forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var rect = card.getBoundingClientRect();
+            var x = (e.clientX - rect.left) / rect.width - 0.5;
+            var y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = 'perspective(400px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-6px)';
+        });
+        card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+        });
+    });
+});
+</script>
+@endsection

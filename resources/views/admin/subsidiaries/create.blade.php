@@ -48,7 +48,7 @@
                 @error('instagram_url') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="grid grid-cols-3 gap-4 mb-4">
                 <div>
                     <label for="contact_phone" class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
                     <input type="text" name="contact_phone" id="contact_phone" value="{{ old('contact_phone') }}" class="w-full px-3 py-2 border rounded-md">
@@ -58,6 +58,11 @@
                     <label for="contact_email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
                     <input type="email" name="contact_email" id="contact_email" value="{{ old('contact_email') }}" class="w-full px-3 py-2 border rounded-md">
                     @error('contact_email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label for="whatsapp" class="block text-sm font-medium text-gray-700 mb-1">No. WhatsApp</label>
+                    <input type="text" name="whatsapp" id="whatsapp" value="{{ old('whatsapp') }}" placeholder="62812xxxx" class="w-full px-3 py-2 border rounded-md">
+                    @error('whatsapp') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 

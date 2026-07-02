@@ -7,12 +7,14 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController;
 use App\Http\Controllers\Admin\SubsidiaryController;
+use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController;
 use App\Http\Controllers\Admin\VisionController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BusinessSectorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PortofolioController;
+use App\Http\Controllers\TeamMemberController;
 use App\Http\Controllers\VisionMissionController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +23,8 @@ Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 Route::get('/bisnis-kami', [BusinessSectorController::class, 'index'])->name('business-sectors.index');
 Route::get('/bisnis-kami/{id}', [BusinessSectorController::class, 'show'])->name('business-sectors.show');
+
+Route::get('/team/{teamMember}', [TeamMemberController::class, 'show'])->name('team-members.show');
 
 Route::get('/visi-misi', [VisionMissionController::class, 'index'])->name('vision-mission.index');
 
@@ -44,6 +48,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::redirect('business-sectors/create', '/admin');
     Route::redirect('business-sectors/{business_sector}/edit', '/admin');
     Route::resource('subsidiaries', SubsidiaryController::class);
+    Route::resource('team-members', AdminTeamMemberController::class);
 
     Route::get('visions/edit', [VisionController::class, 'edit'])->name('visions.edit');
     Route::put('visions', [VisionController::class, 'update'])->name('visions.update');

@@ -4,149 +4,418 @@
 
 @section('styles')
 <style>
-    .detail-back {
-        display: inline-flex; align-items: center; gap: 0.4rem;
-        font-size: 0.875rem; font-weight: 500; color: var(--muted);
-        transition: color 0.2s;
+    .detail-hero {
+        position: relative;
+        background: linear-gradient(135deg, #f5f6ff 0%, #eeeffa 100%);
+        padding: 3rem 0 5rem;
+        overflow: hidden;
     }
-    .detail-back:hover { color: var(--primary); }
+    .detail-hero::before {
+        content: '';
+        position: absolute; inset: 0;
+        background-image:
+            radial-gradient(circle at 20% 50%, rgba(59,63,207,0.04) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(99,102,241,0.03) 0%, transparent 50%);
+        pointer-events: none;
+    }
+    .detail-hero::after {
+        content: '';
+        position: absolute; inset: 0;
+        background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(59,63,207,0.02) 40px, rgba(59,63,207,0.02) 41px);
+        pointer-events: none;
+    }
 
-    .detail-grid {
+    .breadcrumb {
+        display: flex; align-items: center; gap: 0.5rem;
+        font-size: 0.8rem; font-weight: 500; color: var(--muted);
+        margin-bottom: 2.5rem; position: relative; z-index: 1;
+    }
+    .breadcrumb a { color: var(--muted); transition: color 0.2s; text-decoration: none; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .breadcrumb span { color: var(--fg); }
+
+    .hero-grid {
         display: grid;
-        grid-template-columns: 1fr 1.6fr;
+        grid-template-columns: 1fr 1.4fr;
         gap: 3rem;
-        align-items: start;
-        margin-top: 2rem;
+        align-items: center;
+        position: relative; z-index: 1;
     }
 
-    .detail-logo-wrapper {
-        position: sticky; top: 6rem;
+    .hero-logo-wrap {
+        display: flex; justify-content: center;
     }
-    .detail-logo {
-        width: 100%; max-width: 340px;
-        border-radius: 1rem;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    .hero-logo {
+        width: 100%; max-width: 320px; aspect-ratio: 1;
+        border-radius: 1.5rem;
         object-fit: contain;
-        background: var(--card);
-        transition: transform 0.3s;
+        background: rgba(255,255,255,0.95);
+        box-shadow:
+            0 0 0 1px rgba(0,0,0,0.04),
+            0 4px 24px rgba(0,0,0,0.08),
+            0 0 40px rgba(59,63,207,0.08);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
     }
-    .detail-logo:hover {
-        transform: scale(1.02);
+    .hero-logo:hover {
+        transform: scale(1.02) translateY(-4px);
+        box-shadow:
+            0 0 0 1px rgba(0,0,0,0.06),
+            0 8px 32px rgba(0,0,0,0.12),
+            0 0 60px rgba(59,63,207,0.12);
     }
-    .detail-logo-placeholder {
-        width: 100%; max-width: 340px; aspect-ratio: 1;
-        border-radius: 1rem;
+    .hero-logo-placeholder {
+        width: 100%; max-width: 320px; aspect-ratio: 1;
+        border-radius: 1.5rem;
         background: linear-gradient(135deg, var(--secondary), #e2e2f0);
+        border: 1px solid var(--border);
         display: flex; align-items: center; justify-content: center;
-        font-size: 3rem; font-weight: 800; color: var(--muted);
+        font-size: 4rem; font-weight: 800; color: var(--muted);
         box-shadow: 0 4px 24px rgba(0,0,0,0.07);
     }
 
-    .detail-title {
-        font-size: clamp(2rem, 4vw, 3rem);
+    .hero-title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
         font-weight: 800;
-        line-height: 1.15;
+        line-height: 1.1;
+        color: var(--fg);
+        letter-spacing: -0.03em;
     }
-
-    .detail-sub {
-        font-size: 0.9rem;
+    .hero-tagline {
+        font-size: 1.05rem;
+        font-weight: 400;
         color: var(--muted);
-        margin-top: 0.5rem;
+        margin-top: 0.75rem;
+        line-height: 1.6;
+        max-width: 32rem;
+    }
+    .hero-sector {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        margin-top: 1rem;
+        font-size: 0.8rem; font-weight: 500;
+        color: var(--muted);
+        background: var(--secondary);
+        padding: 0.35rem 1rem;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
     }
 
-    .detail-body {
-        margin-top: 1.75rem;
+    /* ------------------------------------------------------------------ */
+    /*  Content section                                                    */
+    /* ------------------------------------------------------------------ */
+    .detail-content {
+        background: var(--bg);
+        padding: 4rem 0;
+    }
+
+    .content-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 1.25rem;
+        padding: 2.5rem;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    }
+    .content-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .content-card p {
+        color: var(--fg);
         font-size: 1rem;
         line-height: 1.8;
+    }
+    .content-card p + p {
+        margin-top: 1rem;
+    }
+
+    .content-card-header {
+        display: flex; align-items: center; gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+    .content-card-header svg {
+        width: 28px; height: 28px;
+        color: var(--primary);
+        flex-shrink: 0;
+    }
+    .content-card-header h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.2rem; font-weight: 700;
         color: var(--fg);
     }
-    .detail-body p { margin-top: 1rem; }
 
-    .detail-footer {
-        margin-top: 2rem;
+    .deco-divider {
+        display: flex; align-items: center; justify-content: center;
+        gap: 0.75rem;
+        margin: 2rem 0;
+        opacity: 0.3;
+    }
+    .deco-divider .dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: var(--primary);
+    }
+    .deco-divider .dot:nth-child(2) { opacity: 0.6; }
+    .deco-divider .dot:nth-child(3) { opacity: 0.3; }
+
+    .deco-icon-row {
+        display: flex; justify-content: center;
+        gap: 2.5rem;
+        margin: 2.5rem 0;
+    }
+    .deco-icon-item {
+        display: flex; flex-direction: column; align-items: center;
+        gap: 0.5rem;
+    }
+    .deco-icon-item svg {
+        width: 40px; height: 40px;
+        color: var(--primary);
+        opacity: 0.4;
+    }
+    .deco-icon-item span {
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  CTA section                                                        */
+    /* ------------------------------------------------------------------ */
+    .detail-cta {
+        background: var(--bg);
+        padding: 2rem 0 4rem;
+    }
+    .cta-wrap {
         display: flex;
-    }
-    .btn-website {
-        display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.85rem 2rem;
-        border-radius: 9999px;
-        font-size: 1rem; font-weight: 600;
-        background: var(--primary); color: var(--primary-fg);
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .btn-website:hover {
-        transform: scale(1.04);
-        box-shadow: 0 6px 20px rgba(59,63,207,0.35);
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
     }
 
+    .btn-primary {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.9rem 2.2rem;
+        border-radius: 9999px;
+        font-size: 0.95rem; font-weight: 600;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 4px 16px rgba(79,70,229,0.3);
+    }
+    .btn-primary:hover {
+        transform: scale(1.04) translateY(-1px);
+        box-shadow: 0 8px 28px rgba(79,70,229,0.45);
+    }
+    .btn-primary svg {
+        width: 18px; height: 18px;
+        transition: transform 0.25s ease;
+    }
+    .btn-primary:hover svg {
+        transform: translateX(3px) rotate(-5deg);
+    }
+
+    .btn-whatsapp {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.9rem 2rem;
+        border-radius: 9999px;
+        font-size: 0.95rem; font-weight: 600;
+        background: #25D366;
+        color: #fff;
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+    }
+    .btn-whatsapp:hover {
+        transform: scale(1.04) translateY(-1px);
+        box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+    }
+    .btn-whatsapp svg {
+        width: 20px; height: 20px;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /*  Responsive                                                         */
+    /* ------------------------------------------------------------------ */
     @media (max-width: 768px) {
-        .detail-grid {
+        .detail-hero { padding: 2rem 0 3rem; }
+        .hero-grid {
             grid-template-columns: 1fr;
             gap: 2rem;
         }
-        .detail-logo-wrapper { position: static; }
-        .detail-logo, .detail-logo-placeholder { max-width: 100%; max-height: 280px; }
+        .hero-logo { max-width: 200px; }
+        .hero-logo-placeholder { max-width: 200px; }
+        .hero-title { font-size: clamp(2rem, 8vw, 2.8rem); }
+        .content-card { padding: 1.5rem; }
+        .deco-icon-row { gap: 1.5rem; flex-wrap: wrap; }
+        .cta-wrap { flex-direction: column; align-items: stretch; }
+        .btn-primary, .btn-whatsapp { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+        .hero-logo { max-width: 160px; }
+        .breadcrumb { font-size: 0.7rem; }
+        .detail-hero { padding: 1.5rem 0 2.5rem; }
     }
 </style>
 @endsection
 
 @section('content')
 
-<section class="section" style="padding-top:0">
+{{-- Hero --}}
+<section class="detail-hero">
     <div class="container">
+        <nav class="breadcrumb" data-animate>
+            <a href="{{ route('home') }}">Beranda</a>
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            <a href="{{ route('business-sectors.index') }}">Layanan</a>
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>{{ $brand->name }}</span>
+        </nav>
 
-        <div style="padding: 2rem 0 0;">
-            <a href="{{ route('business-sectors.index') }}" class="detail-back" data-animate>
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                Kembali ke Layanan
-            </a>
-        </div>
-
-        <div class="detail-grid">
-
-            <div>
-                <div class="detail-logo-wrapper" data-animate>
-                    @if($brand->logo_path)
-                        <img class="detail-logo"
-                             src="{{ asset('storage/' . $brand->logo_path) }}"
-                             alt="{{ $brand->name }}">
-                    @else
-                        <div class="detail-logo-placeholder">
-                            {{ strtoupper(substr($brand->name, 0, 2)) }}
-                        </div>
-                    @endif
-                </div>
-            </div>
-
-            <div>
-                <h1 class="detail-title" data-animate>{{ $brand->name }}</h1>
-
-                @if($brand->sector)
-                    <p class="detail-sub" data-animate>Bidang {{ $brand->sector->name }}</p>
+        <div class="hero-grid">
+            <div class="hero-logo-wrap" data-animate>
+                @if($brand->logo_path)
+                    <img class="hero-logo"
+                         src="{{ asset('storage/' . $brand->logo_path) }}"
+                         alt="{{ $brand->name }}">
+                @else
+                    <div class="hero-logo-placeholder">
+                        {{ strtoupper(substr($brand->name, 0, 2)) }}
+                    </div>
                 @endif
-
-                <div class="detail-body" data-animate>
-                    @if($brand->content)
-                        {!! nl2br(e($brand->content)) !!}
-                    @elseif($brand->description)
-                        <p>{{ $brand->description }}</p>
-                    @else
-                        <p>Tidak ada deskripsi tersedia.</p>
-                    @endif
-                </div>
-
-                <div class="detail-footer" data-animate>
-                    <a href="{{ $brand->website_url ?? '#' }}"
-                       target="_blank" rel="noopener noreferrer"
-                       class="btn-website">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                        Kunjungi Website Resmi
-                    </a>
-                </div>
             </div>
 
+            <div data-animate style="transition-delay:0.15s">
+                <h1 class="hero-title">{{ $brand->name }}</h1>
+                @if($brand->tagline)
+                    <p class="hero-tagline">{{ $brand->tagline }}</p>
+                @endif
+                @if($brand->sector)
+                    <div class="hero-sector">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        {{ $brand->sector->name }}
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
 </section>
 
+{{-- Content --}}
+<section class="detail-content">
+    <div class="container">
+        @if($brand->content || $brand->description)
+            @php
+                $paragraphs = $brand->content
+                    ? array_filter(explode("\n", $brand->content))
+                    : [$brand->description];
+            @endphp
+
+            @foreach($paragraphs as $i => $para)
+                @if(trim($para))
+                    <div class="content-card" data-animate style="transition-delay:{{ $i * 0.08 }}s">
+                        @if($i === 0)
+                            <div class="content-card-header">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                                <h3>Tentang {{ $brand->name }}</h3>
+                            </div>
+                        @endif
+
+                        <p>{{ trim($para) }}</p>
+                    </div>
+
+                    {{-- Decorative divider between cards --}}
+                    @if($i < count($paragraphs) - 1 && trim($paragraphs[$i + 1] ?? ''))
+                        <div class="deco-divider" data-animate>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    @endif
+                @endif
+            @endforeach
+
+            {{-- Decorative icon row --}}
+            <div class="deco-icon-row" data-animate>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+                    <span>Inovasi</span>
+                </div>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+                    <span>Kreatif</span>
+                </div>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    <span>Teknologi</span>
+                </div>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span>Media</span>
+                </div>
+            </div>
+        @else
+            <div class="content-card" data-animate>
+                <div class="content-card-header">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <h3>Tentang {{ $brand->name }}</h3>
+                </div>
+                <p>Tidak ada deskripsi tersedia.</p>
+            </div>
+        @endif
+    </div>
+</section>
+
+{{-- CTA --}}
+<section class="detail-cta">
+    <div class="container">
+        <div class="cta-wrap" data-animate>
+            @if($brand->website_url)
+                <a href="{{ $brand->website_url }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-primary">
+                    Kunjungi Website Resmi
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            @endif
+            @if($brand->whatsapp)
+                <a href="https://wa.me/{{ $brand->whatsapp }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn-whatsapp">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M16.5 13.5c-.33-.16-.87-.42-1-.5-.16-.1-.28-.16-.4 0-.12.16-.46.64-.56.78-.1.12-.2.14-.38.05a5.67 5.67 0 01-2.13-1.32 5.67 5.67 0 01-1.32-2.13c-.08-.18-.04-.28.06-.38.1-.1.3-.34.44-.52.14-.18.19-.32.28-.53.08-.22.04-.4-.02-.56-.06-.16-.5-1.22-.7-1.68-.18-.44-.36-.38-.5-.38h-.42a.84.84 0 00-.6.28 2.55 2.55 0 00-.78 1.86 4.5 4.5 0 00.96 2.4 10.32 10.32 0 003.9 3.33 4.5 4.5 0 002.4.96 2.55 2.55 0 001.86-.78.84.84 0 00.28-.6V14c0-.14-.04-.24-.14-.3-.14-.1-.62-.3-.96-.45l.1.25z"/></svg>
+                    Hubungi WhatsApp
+                </a>
+            @endif
+        </div>
+    </div>
+</section>
+
+@endsection
+
+@section('scripts')
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var elements = document.querySelectorAll('[data-animate]');
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        elements.forEach(function (el) {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+    });
+</script>
 @endsection
