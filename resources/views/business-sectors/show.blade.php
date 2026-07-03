@@ -166,18 +166,64 @@
     .deco-icon-item {
         display: flex; flex-direction: column; align-items: center;
         gap: 0.5rem;
+        cursor: default;
+        position: relative;
+        animation: icon-float 3s ease-in-out infinite;
     }
+    .deco-icon-item:nth-child(1) { animation-delay: 0s; }
+    .deco-icon-item:nth-child(2) { animation-delay: 0.4s; }
+    .deco-icon-item:nth-child(3) { animation-delay: 0.8s; }
+    .deco-icon-item:nth-child(4) { animation-delay: 1.2s; }
+    .deco-icon-item:nth-child(5) { animation-delay: 1.6s; }
+
+    @keyframes icon-float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    .deco-icon-item::before {
+        content: '';
+        position: absolute;
+        width: 64px; height: 64px;
+        border-radius: 50%;
+        background: rgba(59,63,207,0.06);
+        top: calc(20px - 32px); left: calc(20px - 32px);
+        transform: scale(0);
+        transition: transform 0.35s ease, background 0.35s ease;
+        pointer-events: none;
+        will-change: transform;
+    }
+    .deco-icon-item:hover::before {
+        transform: scale(1);
+        background: rgba(59,63,207,0.1);
+    }
+
     .deco-icon-item svg {
         width: 40px; height: 40px;
         color: var(--primary);
         opacity: 0.4;
+        transition: opacity 0.35s ease, transform 0.35s ease;
+        will-change: transform;
+        position: relative;
+        z-index: 1;
     }
+    .deco-icon-item:hover svg {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+
     .deco-icon-item span {
         font-size: 0.7rem;
         font-weight: 500;
         color: var(--muted);
         text-transform: uppercase;
         letter-spacing: 0.08em;
+        transition: color 0.35s ease;
+        position: relative;
+        z-index: 1;
+    }
+    .deco-icon-item:hover span {
+        color: var(--primary);
     }
 
     /* ------------------------------------------------------------------ */
