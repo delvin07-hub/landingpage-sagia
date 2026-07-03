@@ -42,8 +42,10 @@
             padding: 0.75rem 1.5rem;
         }
         .navbar-brand { display: flex; align-items: center; gap: 0.75rem; }
-        .navbar-brand img { width: 32px; height: 32px; object-fit: contain; transform: scale(1.3); transform-origin: left center; }
-        .navbar-brand span { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--primary); }
+        .navbar-brand img { width: 32px; height: 32px; object-fit: contain; transform: scale(1.3) rotate(0deg); transform-origin: left center; transition: transform 0.4s ease; }
+        .navbar-brand:hover img { transform: scale(1.4) rotate(360deg); }
+        .navbar-brand span { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--primary); transition: text-shadow 0.3s ease; }
+        .navbar-brand:hover span { text-shadow: 0 0 12px rgba(59,63,207,0.4); }
         .navbar-nav { display: flex; gap: 2rem; }
         .navbar-nav a { font-size: 0.95rem; font-weight: 500; padding: 0.4rem 0; color: rgba(26,26,46,0.75); transition: color 0.2s; }
         .navbar-nav a:hover { color: var(--primary); }
