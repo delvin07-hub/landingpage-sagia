@@ -168,20 +168,8 @@
         gap: 0.5rem;
         cursor: default;
         position: relative;
-        animation: icon-float 3s ease-in-out infinite;
     }
-    .deco-icon-item:nth-child(1) { animation-delay: 0s; }
-    .deco-icon-item:nth-child(2) { animation-delay: 0.4s; }
-    .deco-icon-item:nth-child(3) { animation-delay: 0.8s; }
-    .deco-icon-item:nth-child(4) { animation-delay: 1.2s; }
-    .deco-icon-item:nth-child(5) { animation-delay: 1.6s; }
-
-    @keyframes icon-float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
-    }
-
-    .deco-icon-item::before {
+.deco-icon-item::before {
         content: '';
         position: absolute;
         width: 64px; height: 64px;
