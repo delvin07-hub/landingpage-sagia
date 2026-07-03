@@ -183,16 +183,13 @@
     /* ------------------------------------------------------------------ */
     /*  CTA section                                                        */
     /* ------------------------------------------------------------------ */
-    .detail-cta {
-        background: var(--bg);
-        padding: 2rem 0 4rem;
-    }
     .cta-wrap {
         display: flex;
         flex-wrap: wrap;
         gap: 1rem;
         align-items: center;
         justify-content: center;
+        margin-top: 2.5rem;
     }
 
     .btn-primary {
@@ -340,23 +337,47 @@
                 @endif
             @endforeach
 
+            {{-- CTA --}}
+            <div class="cta-wrap" data-animate>
+                @if($brand->website_url)
+                    <a href="{{ $brand->website_url }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-primary">
+                        Kunjungi Website Resmi
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                @endif
+                @if($brand->whatsapp)
+                    <a href="https://wa.me/{{ $brand->whatsapp }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-whatsapp">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M16.5 13.5c-.33-.16-.87-.42-1-.5-.16-.1-.28-.16-.4 0-.12.16-.46.64-.56.78-.1.12-.2.14-.38.05a5.67 5.67 0 01-2.13-1.32 5.67 5.67 0 01-1.32-2.13c-.08-.18-.04-.28.06-.38.1-.1.3-.34.44-.52.14-.18.19-.32.28-.53.08-.22.04-.4-.02-.56-.06-.16-.5-1.22-.7-1.68-.18-.44-.36-.38-.5-.38h-.42a.84.84 0 00-.6.28 2.55 2.55 0 00-.78 1.86 4.5 4.5 0 00.96 2.4 10.32 10.32 0 003.9 3.33 4.5 4.5 0 002.4.96 2.55 2.55 0 001.86-.78.84.84 0 00.28-.6V14c0-.14-.04-.24-.14-.3-.14-.1-.62-.3-.96-.45l.1.25z"/></svg>
+                        Hubungi WhatsApp
+                    </a>
+                @endif
+            </div>
+
             {{-- Decorative icon row --}}
             <div class="deco-icon-row" data-animate>
                 <div class="deco-icon-item">
-                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
-                    <span>Inovasi</span>
-                </div>
-                <div class="deco-icon-item">
                     <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
-                    <span>Kreatif</span>
+                    <span>Creative</span>
                 </div>
                 <div class="deco-icon-item">
-                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    <span>Teknologi</span>
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M2 4a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V4z"/><path d="M8 22h8"/><path d="M12 18v4"/></svg>
+                    <span>Digital</span>
                 </div>
                 <div class="deco-icon-item">
-                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span>Media</span>
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>
+                    <span>Hospitality</span>
+                </div>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22V12m0 0a7 7 0 007-7h-7m0 0a7 7 0 00-7 7h7z"/></svg>
+                    <span>Agriculture</span>
+                </div>
+                <div class="deco-icon-item">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c.896.248 1.783.52 2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342"/></svg>
+                    <span>Education</span>
                 </div>
             </div>
         @else
@@ -367,31 +388,26 @@
                 </div>
                 <p>Tidak ada deskripsi tersedia.</p>
             </div>
-        @endif
-    </div>
-</section>
 
-{{-- CTA --}}
-<section class="detail-cta">
-    <div class="container">
-        <div class="cta-wrap" data-animate>
-            @if($brand->website_url)
-                <a href="{{ $brand->website_url }}"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn-primary">
-                    Kunjungi Website Resmi
-                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            @endif
-            @if($brand->whatsapp)
-                <a href="https://wa.me/{{ $brand->whatsapp }}"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn-whatsapp">
-                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M16.5 13.5c-.33-.16-.87-.42-1-.5-.16-.1-.28-.16-.4 0-.12.16-.46.64-.56.78-.1.12-.2.14-.38.05a5.67 5.67 0 01-2.13-1.32 5.67 5.67 0 01-1.32-2.13c-.08-.18-.04-.28.06-.38.1-.1.3-.34.44-.52.14-.18.19-.32.28-.53.08-.22.04-.4-.02-.56-.06-.16-.5-1.22-.7-1.68-.18-.44-.36-.38-.5-.38h-.42a.84.84 0 00-.6.28 2.55 2.55 0 00-.78 1.86 4.5 4.5 0 00.96 2.4 10.32 10.32 0 003.9 3.33 4.5 4.5 0 002.4.96 2.55 2.55 0 001.86-.78.84.84 0 00.28-.6V14c0-.14-.04-.24-.14-.3-.14-.1-.62-.3-.96-.45l.1.25z"/></svg>
-                    Hubungi WhatsApp
-                </a>
-            @endif
-        </div>
+            <div class="cta-wrap" data-animate>
+                @if($brand->website_url)
+                    <a href="{{ $brand->website_url }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-primary">
+                        Kunjungi Website Resmi
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                @endif
+                @if($brand->whatsapp)
+                    <a href="https://wa.me/{{ $brand->whatsapp }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-whatsapp">
+                        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><path d="M16.5 13.5c-.33-.16-.87-.42-1-.5-.16-.1-.28-.16-.4 0-.12.16-.46.64-.56.78-.1.12-.2.14-.38.05a5.67 5.67 0 01-2.13-1.32 5.67 5.67 0 01-1.32-2.13c-.08-.18-.04-.28.06-.38.1-.1.3-.34.44-.52.14-.18.19-.32.28-.53.08-.22.04-.4-.02-.56-.06-.16-.5-1.22-.7-1.68-.18-.44-.36-.38-.5-.38h-.42a.84.84 0 00-.6.28 2.55 2.55 0 00-.78 1.86 4.5 4.5 0 00.96 2.4 10.32 10.32 0 003.9 3.33 4.5 4.5 0 002.4.96 2.55 2.55 0 001.86-.78.84.84 0 00.28-.6V14c0-.14-.04-.24-.14-.3-.14-.1-.62-.3-.96-.45l.1.25z"/></svg>
+                        Hubungi WhatsApp
+                    </a>
+                @endif
+            </div>
+        @endif
     </div>
 </section>
 
