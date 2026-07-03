@@ -175,14 +175,15 @@
         width: 64px; height: 64px;
         border-radius: 50%;
         background: rgba(59,63,207,0.06);
-        top: calc(20px - 32px); left: calc(20px - 32px);
-        transform: scale(0);
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        transform-origin: center;
         transition: transform 0.35s ease, background 0.35s ease;
         pointer-events: none;
         will-change: transform;
     }
     .deco-icon-item:hover::before {
-        transform: scale(1);
+        transform: translate(-50%, -50%) scale(1);
         background: rgba(59,63,207,0.1);
     }
 
