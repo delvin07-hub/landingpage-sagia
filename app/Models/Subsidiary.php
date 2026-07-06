@@ -13,6 +13,13 @@ class Subsidiary extends Model
         'whatsapp', 'order', 'is_active',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function sector()
     {
         return $this->belongsTo(BusinessSector::class, 'business_sector_id');

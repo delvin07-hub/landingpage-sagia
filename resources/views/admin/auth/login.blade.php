@@ -54,6 +54,12 @@
                     class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 font-medium">
                     Masuk
                 </button>
+
+                <div class="text-center mt-4">
+                    <a href="{{ route('admin.password.request') }}" class="text-sm text-blue-600 hover:underline">
+                        Lupa password?
+                    </a>
+                </div>
             </form>
         </div>
     </div>

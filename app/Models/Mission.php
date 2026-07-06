@@ -11,4 +11,11 @@ class Mission extends Model
         'order',
         'is_active',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 }

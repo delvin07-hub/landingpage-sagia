@@ -9,7 +9,9 @@ use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController
 use App\Http\Controllers\Admin\SubsidiaryController;
 use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController;
 use App\Http\Controllers\Admin\VisionController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\BusinessSectorController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
@@ -28,6 +30,19 @@ Route::get('/team/{teamMember}', [TeamMemberController::class, 'show'])->name('t
 
 Route::get('/visi-misi', [VisionMissionController::class, 'index'])->name('vision-mission.index');
 
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        route('home'),
+        route('about'),
+        route('business-sectors.index'),
+        route('vision-mission.index'),
+        route('contact.index'),
+        route('portofolio.index'),
+    ];
+
+    return response()->view('sitemap', compact('urls'))->header('Content-Type', 'application/xml');
+});
+
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
@@ -39,8 +54,13 @@ Route::get('/admin/login', [LoginController::class, 'create'])->name('admin.logi
 Route::post('/admin/login', [LoginController::class, 'store'])->name('admin.login.store');
 Route::post('/admin/logout', [LoginController::class, 'destroy'])->name('admin.logout');
 
+Route::get('/admin/forgot-password', [ForgotPasswordController::class, 'create'])->name('admin.password.request');
+Route::post('/admin/forgot-password', [ForgotPasswordController::class, 'store'])->name('admin.password.email');
+Route::get('/admin/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('admin.password.reset');
+Route::post('/admin/reset-password', [ResetPasswordController::class, 'store'])->name('admin.password.update');
+
 // ── Admin Dashboard ─────────────────────────────────────────────────────
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portofolios', AdminPortofolioController::class);

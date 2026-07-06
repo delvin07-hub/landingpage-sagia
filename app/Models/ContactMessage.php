@@ -10,4 +10,11 @@ class ContactMessage extends Model
         'name', 'email', 'phone', 'subject', 'message',
         'status', 'reply_message', 'replied_at',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'replied_at' => 'datetime',
+        ];
+    }
 }

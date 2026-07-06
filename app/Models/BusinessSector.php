@@ -11,6 +11,13 @@ class BusinessSector extends Model
         'icon_path', 'order', 'is_active',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
+
     public function subsidiaries()
     {
         return $this->hasMany(Subsidiary::class);

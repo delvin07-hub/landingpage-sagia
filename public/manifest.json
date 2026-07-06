@@ -1,0 +1,16 @@
+{
+    "name": "PT Sandi Grup Indonesia",
+    "short_name": "SAGIA",
+    "description": "Building sustainable business through innovation & collaboration.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#3b3fcf",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "64x64",
+            "type": "image/x-icon"
+        }
+    ]
+}

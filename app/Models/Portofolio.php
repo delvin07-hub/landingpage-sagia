@@ -15,4 +15,11 @@ class Portofolio extends Model
         'is_active',
         'order',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+        ];
+    }
 }

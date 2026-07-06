@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'SAGIA - PT. Sandi Grup Indonesia')</title>
+    <meta name="description" content="@yield('meta_description', $companyProfile->tagline ?? 'PT Sandi Grup Indonesia — Building sustainable business through innovation & collaboration.')">
+    <meta property="og:title" content="@yield('title', 'SAGIA - PT. Sandi Grup Indonesia')">
+    <meta property="og:description" content="@yield('meta_description', $companyProfile->tagline ?? 'PT Sandi Grup Indonesia — Building sustainable business through innovation & collaboration.')">
+    <meta property="og:image" content="@yield('og_image', $companyProfile->logo_path ? asset('storage/' . $companyProfile->logo_path) : '')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
