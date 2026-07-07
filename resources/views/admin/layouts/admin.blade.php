@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Admin - SAGIA')</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/sagia-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('sagia.png') }}">
     <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/trix/1.3.1/trix.min.css">
