@@ -70,5 +70,10 @@
                 @endforelse
             </tbody>
         </table>
+        @if ($messages->hasPages())
+            <div class="p-4 border-t border-gray-100">
+                {{ $messages->links() }}
+            </div>
+        @endif
     </div>
 @endsection

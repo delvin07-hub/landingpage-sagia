@@ -2,6 +2,8 @@
 
 @section('title', 'Contact Us - SAGIA')
 
+@section('meta_description', 'Hubungi PT Sandi Grup Indonesia (SAGIA) — kirim pesan untuk pertanyaan, kolaborasi, atau informasi lebih lanjut tentang layanan kami.')
+
 @section('styles')
 <style>
     .contact-wrap { max-width: 40rem; margin: 0 auto; }
@@ -74,12 +76,12 @@
             <form class="form" method="POST" action="{{ route('contact.store') }}" data-animate style="transition-delay:0.2s">
                 @csrf
                 <div class="form-group">
-                    <label for="name">Nama <span style="color:red">*</span></label>
-                    <input type="text" id="name" name="name" value="{{ old('name') }}" required placeholder="Nama lengkap Anda">
+                    <label for="name">Nama <span style="color:red" aria-hidden="true">*</span></label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" required aria-required="true" placeholder="Nama lengkap Anda">
                 </div>
                 <div class="form-group">
-                    <label for="email">Email <span style="color:red">*</span></label>
-                    <input type="email" id="email" name="email" value="{{ old('email') }}" required placeholder="email@contoh.com">
+                    <label for="email">Email <span style="color:red" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" required aria-required="true" placeholder="email@contoh.com">
                 </div>
                 <div class="form-group">
                     <label for="phone">No. HP</label>
@@ -90,10 +92,10 @@
                     <input type="text" id="subject" name="subject" value="{{ old('subject') }}" placeholder="Topik pesan Anda">
                 </div>
                 <div class="form-group">
-                    <label for="message">Pesan <span style="color:red">*</span></label>
-                    <textarea id="message" name="message" required placeholder="Tulis pesan Anda di sini...">{{ old('message') }}</textarea>
+                    <label for="message">Pesan <span style="color:red" aria-hidden="true">*</span></label>
+                    <textarea id="message" name="message" required aria-required="true" placeholder="Tulis pesan Anda di sini...">{{ old('message') }}</textarea>
                 </div>
-                <button type="submit" class="btn-submit">Kirim Pesan</button>
+                <button type="submit" class="btn-submit" onclick="this.disabled=true;this.innerHTML='Mengirim...';this.form.submit();">Kirim Pesan</button>
             </form>
         </div>
     </div>

@@ -2,6 +2,9 @@
 
 @section('title', $portofolio->title . ' - SAGIA')
 
+@section('meta_description', $portofolio->description ? strip_tags($portofolio->description) : 'Lihat proyek ' . $portofolio->title . ' — bagian dari portofolio PT Sandi Grup Indonesia (SAGIA).')
+@section('og_image', $portofolio->image_path ? asset('storage/' . $portofolio->image_path) : '')
+
 @section('styles')
 <style>
     .porto-detail-hero {
@@ -82,13 +85,13 @@
 
         @if($portofolio->description)
             <div class="porto-detail-body" data-animate style="transition-delay:0.3s">
-                <div style="font-size:1.125rem;color:var(--muted)">{!! $portofolio->description !!}</div>
+                <div style="font-size:1.125rem;color:var(--muted)">{!! strip_tags($portofolio->description, '<p><br><strong><em><b><i><u><a><ul><ol><li><h2><h3><h4><blockquote><pre><code><span><img>') !!}</div>
             </div>
         @endif
 
         @if($portofolio->content)
             <div class="porto-detail-body" data-animate style="transition-delay:0.35s">
-                {!! $portofolio->content !!}
+                {!! strip_tags($portofolio->content, '<p><br><strong><em><b><i><u><a><ul><ol><li><h2><h3><h4><blockquote><pre><code><span><img><figure><figcaption><div>') !!}
             </div>
         @endif
     </div>

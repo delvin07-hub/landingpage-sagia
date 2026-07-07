@@ -7,10 +7,11 @@ use App\Models\CompanyProfile;
 use App\Models\Mission;
 use App\Models\Subsidiary;
 use App\Models\Vision;
+use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $companyProfile = CompanyProfile::first();
         $vision = Vision::where('is_active', true)->first();

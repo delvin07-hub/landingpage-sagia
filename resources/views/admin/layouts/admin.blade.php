@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Admin - SAGIA')</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>S</text></svg>">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/trix/1.3.1/trix.min.css">
     <style>
@@ -95,6 +96,12 @@
                     <span>Company Profile</span>
                 </a>
 
+                <a href="{{ route('admin.business-sectors.index') }}"
+                    class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-md {{ request()->routeIs('admin.business-sectors.*') ? 'active' : 'hover:bg-gray-800' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Bidang Bisnis</span>
+                </a>
+
                 <a href="{{ route('admin.subsidiaries.index') }}"
                     class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-md {{ request()->routeIs('admin.subsidiaries.*') ? 'active' : 'hover:bg-gray-800' }}">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -167,6 +174,16 @@
                     setTimeout(function () { toast.remove(); }, 300);
                 }, 3500);
             }
+
+            document.querySelectorAll('form').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    var btn = form.querySelector('button[type="submit"]');
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.innerHTML = 'Menyimpan...';
+                    }
+                });
+            });
         });
     </script>
     @yield('scripts')

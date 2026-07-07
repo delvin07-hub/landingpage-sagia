@@ -6,10 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\Portofolio;
 use App\Models\Subsidiary;
+use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $stats = [
             'portofolios' => Portofolio::count(),

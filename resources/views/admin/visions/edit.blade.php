@@ -34,7 +34,6 @@
             <a href="{{ route('admin.missions.create') }}" class="bg-blue-600 text-white px-3 py-1.5 text-sm rounded-md hover:bg-blue-700">Tambah Misi</a>
         </div>
 
-        @php $missions = App\Models\Mission::orderBy('order')->get(); @endphp
         @forelse ($missions as $mission)
             <div class="flex items-center justify-between py-2 border-b">
                 <div class="flex-1">

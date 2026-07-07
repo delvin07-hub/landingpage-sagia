@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\BusinessSectorController as AdminBusinessSectorController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -64,9 +65,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portofolios', AdminPortofolioController::class);
-    Route::redirect('business-sectors', '/admin')->name('business-sectors.index');
-    Route::redirect('business-sectors/create', '/admin');
-    Route::redirect('business-sectors/{business_sector}/edit', '/admin');
+    Route::resource('business-sectors', AdminBusinessSectorController::class);
     Route::resource('subsidiaries', SubsidiaryController::class);
     Route::resource('team-members', AdminTeamMemberController::class);
 

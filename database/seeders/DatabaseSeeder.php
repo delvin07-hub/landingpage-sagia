@@ -11,11 +11,14 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // ── Admin User ───────────────────────────────────────────────
-        User::firstOrCreate(['email' => 'admin@sagia.id'], [
-            'name' => 'Admin SAGIA',
-            'password' => bcrypt('password'),
-            'is_admin' => true,
-        ]);
+        User::updateOrCreate(
+            ['is_admin' => true],
+            [
+                'name' => 'Admin SAGIA',
+                'email' => 'pt.sagiacorp@gmail.com',
+                'password' => bcrypt('SuksesBersama17'),
+            ]
+        );
 
         $this->call(PortofolioSeeder::class);
 

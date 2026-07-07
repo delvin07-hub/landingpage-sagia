@@ -2,6 +2,8 @@
 
 @section('title', 'Portofolio - SAGIA')
 
+@section('meta_description', 'Kumpulan proyek dan karya terbaik PT Sandi Grup Indonesia (SAGIA) dalam berbagai bidang bisnis — edukasi, teknologi, farming, dan digital marketing.')
+
 @section('styles')
 <style>
     .porto-intro h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Mission;
 use App\Models\Vision;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,8 +14,9 @@ class VisionController extends Controller
     public function edit(): View
     {
         $vision = Vision::firstOrCreate(['is_active' => true]);
+        $missions = Mission::orderBy('order')->get();
 
-        return view('admin.visions.edit', compact('vision'));
+        return view('admin.visions.edit', compact('vision', 'missions'));
     }
 
     public function update(Request $request): RedirectResponse
@@ -24,7 +26,7 @@ class VisionController extends Controller
             'is_active' => ['boolean'],
         ]);
 
-        $vision = Vision::firstOrFail();
+        $vision = Vision::firstOrCreate(['is_active' => true]);
         $vision->update($data);
 
         return redirect()->route('admin.visions.edit')

@@ -2,6 +2,8 @@
 
 @section('title', 'Layanan Kami - SAGIA')
 
+@section('meta_description', 'Jelajahi brand unggulan PT Sandi Grup Indonesia (SAGIA) — solusi bisnis inovatif di bidang edukasi, teknologi, farming, digital marketing, dan industri kreatif.')
+
 @section('styles')
 <style>
     .layanan-intro h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; }

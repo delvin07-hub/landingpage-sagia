@@ -34,7 +34,8 @@
                 </div>
 
                 <button type="submit"
-                    class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 font-medium">
+                    class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-200 font-medium"
+                    onclick="this.disabled=true;this.innerHTML='Mengirim...';this.form.submit();">
                     Kirim Link Reset
                 </button>
             </form>

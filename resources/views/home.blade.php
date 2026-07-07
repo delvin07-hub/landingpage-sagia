@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
-@section('title', ($companyProfile->name ?? 'SAGIA') . ' - PT. Sandi Grup Indonesia')
+@section('title', ($companyProfile?->name ?? 'SAGIA') . ' - PT. Sandi Grup Indonesia')
+
+@section('meta_description', 'PT Sandi Grup Indonesia (SAGIA) — perusahaan holding yang menghadirkan solusi bisnis inovatif di bidang edukasi, teknologi, farming, dan digital marketing.')
+@section('og_image', $companyProfile?->logo_path ? asset('storage/' . $companyProfile->logo_path) : '')
 
 @section('styles')
 <style>

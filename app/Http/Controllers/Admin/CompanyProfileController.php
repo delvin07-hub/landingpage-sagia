@@ -13,7 +13,7 @@ class CompanyProfileController extends Controller
 {
     public function edit(): View
     {
-        $companyProfile = CompanyProfile::firstOrFail();
+        $companyProfile = CompanyProfile::firstOrCreate(['id' => 1]);
 
         return view('admin.company-profile.edit', compact('companyProfile'));
     }
@@ -35,7 +35,7 @@ class CompanyProfileController extends Controller
             'about_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
         ]);
 
-        $companyProfile = CompanyProfile::firstOrFail();
+        $companyProfile = CompanyProfile::firstOrCreate(['id' => 1]);
 
         if ($request->hasFile('logo')) {
             if ($companyProfile->logo_path) {

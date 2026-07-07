@@ -2,6 +2,8 @@
 
 @section('title', $teamMember->name . ' - Tim Kami - SAGIA')
 
+@section('meta_description', $teamMember->description ? strip_tags($teamMember->description) : 'Kenali ' . $teamMember->name . ' — anggota tim PT Sandi Grup Indonesia (SAGIA).')
+
 @section('styles')
 <style>
     .team-detail-hero {
@@ -109,7 +111,9 @@
 
             <div data-animate style="transition-delay:0.15s">
                 <h1 class="team-detail-name">{{ $teamMember->name }}</h1>
-                <div class="team-detail-position">{{ $teamMember->position }} · {{ $teamMember->division }}</div>
+                @if ($teamMember->position || $teamMember->division)
+                    <div class="team-detail-position">{{ $teamMember->position }}{{ $teamMember->position && $teamMember->division ? ' · ' : '' }}{{ $teamMember->division }}</div>
+                @endif
 
                 @if($teamMember->description)
                     <div class="team-detail-desc">{{ $teamMember->description }}</div>

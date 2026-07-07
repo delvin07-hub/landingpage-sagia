@@ -17,7 +17,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        View::share('companyProfile', CompanyProfile::first());
+        View::composer('*', function ($view) {
+            $view->with('companyProfile', CompanyProfile::first());
+        });
 
         ResetPassword::createUrlUsing(function (User $user, string $token) {
             return route('admin.password.reset', ['token' => $token]);

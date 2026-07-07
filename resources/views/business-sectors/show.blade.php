@@ -2,6 +2,9 @@
 
 @section('title', $brand->name . ' - SAGIA')
 
+@section('meta_description', $brand->description ? strip_tags($brand->description) : 'Pelajari lebih lanjut tentang ' . $brand->name . ' — bagian dari PT Sandi Grup Indonesia (SAGIA).')
+@section('og_image', $brand->logo_path ? asset('storage/' . $brand->logo_path) : '')
+
 @section('styles')
 <style>
     .detail-hero {

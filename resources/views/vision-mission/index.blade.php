@@ -2,6 +2,8 @@
 
 @section('title', 'Visi & Misi - SAGIA')
 
+@section('meta_description', 'Visi dan misi PT Sandi Grup Indonesia (SAGIA) — menjadi perusahaan yang terus bertumbuh dan berkontribusi positif bagi masyarakat serta kemajuan peradaban.')
+
 @section('styles')
 <style>
     .vm-hero {

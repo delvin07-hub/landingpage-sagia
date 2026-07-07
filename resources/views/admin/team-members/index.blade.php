@@ -25,8 +25,8 @@
                     <tr class="hover:bg-gray-50 even:bg-gray-50/50 transition-colors duration-150">
                         <td class="px-4 py-3.5 text-sm text-gray-600">{{ $tm->order }}</td>
                         <td class="px-4 py-3.5 text-sm font-medium text-gray-800">{{ $tm->name }}</td>
-                        <td class="px-4 py-3.5 text-sm text-gray-600">{{ $tm->position }}</td>
-                        <td class="px-4 py-3.5 text-sm text-gray-600">{{ $tm->division }}</td>
+                        <td class="px-4 py-3.5 text-sm text-gray-600">{{ $tm->position ?? '-' }}</td>
+                        <td class="px-4 py-3.5 text-sm text-gray-600">{{ $tm->division ?? '-' }}</td>
                         <td class="px-4 py-3.5 text-sm text-center">
                             @if ($tm->is_active)
                                 <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-medium">

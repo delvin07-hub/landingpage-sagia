@@ -2,6 +2,8 @@
 
 @section('title', 'About - SAGIA')
 
+@section('meta_description', 'Pelajari lebih lanjut tentang PT Sandi Grup Indonesia (SAGIA) — perusahaan holding yang berfokus pada inovasi, kolaborasi, dan pengembangan bisnis berkelanjutan.')
+
 @section('styles')
 <style>
     /* Profile section */
@@ -113,17 +115,17 @@
     <div class="container">
         <h1 style="font-size: clamp(2rem,5vw,3rem); font-weight: 800;" data-animate>Profil Perusahaan</h1>
         <div class="profile-grid">
-            @if ($companyProfile->about_image_path)
+            @if ($companyProfile?->about_image_path)
                 <div class="profile-image-box" data-animate style="transition-delay:0.1s">
-                    <img src="{{ asset('storage/' . $companyProfile->about_image_path) }}"
-                         alt="{{ $companyProfile->name }}">
+                    <img src="{{ asset('storage/' . $companyProfile?->about_image_path) }}"
+                         alt="{{ $companyProfile?->name }}">
                 </div>
             @endif
             <div class="profile-text" data-animate style="transition-delay:0.2s">
                 <h2>Siapa kami?</h2>
                 <p>
                     <strong>PT Sandi Grup Indonesia</strong>
-                    {{ $companyProfile->description ?? 'merupakan perusahaan holding yang hadir untuk menciptakan pertumbuhan bisnis yang berkelanjutan melalui inovasi, kolaborasi, dan pengembangan berbagai sektor strategis. Kami berkomitmen membangun ekosistem bisnis yang memberikan nilai, peluang, dan dampak positif bagi masa depan.' }}
+                    {{ $companyProfile?->description ?? 'merupakan perusahaan holding yang hadir untuk menciptakan pertumbuhan bisnis yang berkelanjutan melalui inovasi, kolaborasi, dan pengembangan berbagai sektor strategis. Kami berkomitmen membangun ekosistem bisnis yang memberikan nilai, peluang, dan dampak positif bagi masa depan.' }}
                 </p>
             </div>
         </div>
@@ -150,7 +152,9 @@
                     @endif
                     <div class="team-card-body">
                         <div class="team-card-name">{{ $member->name }}</div>
-                        <div class="team-card-position">{{ $member->position }} · {{ $member->division }}</div>
+                        @if ($member->position || $member->division)
+                            <div class="team-card-position">{{ $member->position }}{{ $member->position && $member->division ? ' · ' : '' }}{{ $member->division }}</div>
+                        @endif
                     </div>
                 </a>
             @empty

@@ -7,10 +7,12 @@
     <meta name="description" content="@yield('meta_description', $companyProfile->tagline ?? 'PT Sandi Grup Indonesia — Building sustainable business through innovation & collaboration.')">
     <meta property="og:title" content="@yield('title', 'SAGIA - PT. Sandi Grup Indonesia')">
     <meta property="og:description" content="@yield('meta_description', $companyProfile->tagline ?? 'PT Sandi Grup Indonesia — Building sustainable business through innovation & collaboration.')">
-    <meta property="og:image" content="@yield('og_image', $companyProfile->logo_path ? asset('storage/' . $companyProfile->logo_path) : '')">
+    <meta property="og:image" content="@yield('og_image', $companyProfile?->logo_path ? asset('storage/' . $companyProfile->logo_path) : '')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>S</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
@@ -156,7 +158,7 @@
 <div class="navbar-wrap">
     <div class="navbar">
         <a href="{{ route('home') }}" class="navbar-brand">
-            <img src="{{ asset('storage/' . ($companyProfile->logo_path ?? 'images/sagia-logo.png')) }}" alt="SAGIA logo">
+            <img src="{{ asset('storage/' . ($companyProfile?->logo_path ?? 'images/sagia-logo.png')) }}" alt="SAGIA logo">
             <span>SAGIA</span>
         </a>
         <nav class="navbar-nav">
@@ -166,12 +168,12 @@
             <a href="{{ route('portofolio.index') }}">Portofolio</a>
             <a href="{{ route('contact.index') }}" class="nav-btn">Contact Us</a>
         </nav>
-        <button class="navbar-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+        <button class="navbar-toggle" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false">
             <svg id="icon-menu" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             <svg id="icon-close" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
     </div>
-    <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Navigasi mobile">
         <a href="{{ route('home') }}">Beranda</a>
         <a href="{{ route('about') }}">About</a>
         <a href="{{ route('business-sectors.index') }}">Layanan</a>
@@ -194,7 +196,7 @@
         <div class="footer-links">
             <div class="footer-col">
                 <h4>Office</h4>
-                <a href="{{ $companyProfile->maps_url ?? '#' }}">
+                <a href="{{ $companyProfile?->maps_url ?? '#' }}">
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     Maps
                 </a>
@@ -202,14 +204,14 @@
             <div class="footer-col">
                 <h4>Follow us</h4>
                 <div class="footer-socials">
-                    <a href="{{ $companyProfile->instagram_url ?? '#' }}" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:0.4rem;">
+                    <a href="{{ $companyProfile?->instagram_url ?? '#' }}" aria-label="Instagram" style="display:inline-flex;align-items:center;gap:0.4rem;">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                         Instagram
                     </a>
                 </div>
             </div>
             @php
-                $waNumber = $companyProfile->phone ? '62' . ltrim(preg_replace('/[^0-9]/', '', $companyProfile->phone), '0') : null;
+                $waNumber = $companyProfile?->phone ? '62' . ltrim(preg_replace('/[^0-9]/', '', $companyProfile->phone), '0') : null;
             @endphp
             <div class="footer-col">
                 <h4>Contact Us :</h4>
@@ -220,7 +222,7 @@
                             WhatsApp
                         </a></li>
                     @endif
-                    <li><a href="mailto:{{ $companyProfile->email }}">
+                    <li><a href="mailto:{{ $companyProfile?->email }}">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         Email
                     </a></li>
@@ -236,11 +238,13 @@
 <script>
 function toggleMenu() {
     const nav = document.getElementById('mobileNav');
+    const btn = document.querySelector('.navbar-toggle');
     const iconMenu = document.getElementById('icon-menu');
     const iconClose = document.getElementById('icon-close');
-    nav.classList.toggle('open');
-    iconMenu.style.display = nav.classList.contains('open') ? 'none' : 'block';
-    iconClose.style.display = nav.classList.contains('open') ? 'block' : 'none';
+    const isOpen = nav.classList.toggle('open');
+    iconMenu.style.display = isOpen ? 'none' : 'block';
+    iconClose.style.display = isOpen ? 'block' : 'none';
+    if (btn) btn.setAttribute('aria-expanded', isOpen);
 }
 
 document.addEventListener('DOMContentLoaded', function () {
