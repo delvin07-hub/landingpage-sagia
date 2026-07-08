@@ -230,25 +230,32 @@
         margin-top: 2.5rem;
     }
 
-    .btn-primary {
+    .btn {
         display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.9rem 2.2rem;
+        padding: 0.9rem 2rem;
         border-radius: 9999px;
         font-size: 0.95rem; font-weight: 600;
-        background: linear-gradient(135deg, #4f46e5, #7c3aed);
         color: #fff;
         border: none;
         cursor: pointer;
         text-decoration: none;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn:hover {
+        transform: scale(1.04) translateY(-1px);
+    }
+    .btn svg {
+        width: 18px; height: 18px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
         box-shadow: 0 4px 16px rgba(79,70,229,0.3);
     }
     .btn-primary:hover {
-        transform: scale(1.04) translateY(-1px);
         box-shadow: 0 8px 28px rgba(79,70,229,0.45);
     }
     .btn-primary svg {
-        width: 18px; height: 18px;
         transition: transform 0.25s ease;
     }
     .btn-primary:hover svg {
@@ -256,43 +263,19 @@
     }
 
     .btn-whatsapp {
-        display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.9rem 2rem;
-        border-radius: 9999px;
-        font-size: 0.95rem; font-weight: 600;
         background: #25D366;
-        color: #fff;
-        text-decoration: none;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
         box-shadow: 0 4px 16px rgba(37,211,102,0.3);
     }
     .btn-whatsapp:hover {
-        transform: scale(1.04) translateY(-1px);
         box-shadow: 0 8px 28px rgba(37,211,102,0.45);
-    }
-    .btn-whatsapp svg {
-        width: 20px; height: 20px;
     }
 
     .btn-portfolio {
-        display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.9rem 2rem;
-        border-radius: 9999px;
-        font-size: 0.95rem; font-weight: 600;
         background: linear-gradient(135deg, #6366f1, #8b5cf6);
-        color: #fff;
-        border: none;
-        cursor: pointer;
-        text-decoration: none;
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
         box-shadow: 0 4px 16px rgba(99,102,241,0.3);
     }
     .btn-portfolio:hover {
-        transform: scale(1.04) translateY(-1px);
         box-shadow: 0 8px 28px rgba(99,102,241,0.45);
-    }
-    .btn-portfolio svg {
-        width: 18px; height: 18px;
     }
 
     /* ── Modal ── */
@@ -467,7 +450,7 @@
         .content-card { padding: 1.5rem; }
         .deco-icon-row { gap: 1.5rem; flex-wrap: wrap; }
         .cta-wrap { flex-direction: column; align-items: stretch; }
-        .btn-primary, .btn-whatsapp { justify-content: center; }
+        .btn { justify-content: center; }
     }
     @media (max-width: 480px) {
         .hero-logo { max-width: 160px; }
