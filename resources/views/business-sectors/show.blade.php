@@ -255,17 +255,11 @@
     }
 
     .btn-primary {
-        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        background: #4f46e5;
         box-shadow: 0 4px 16px rgba(79,70,229,0.3);
     }
     .btn-primary:hover {
         box-shadow: 0 8px 28px rgba(79,70,229,0.45);
-    }
-    .btn-primary svg {
-        transition: transform 0.25s ease;
-    }
-    .btn-primary:hover svg {
-        transform: translateX(3px) rotate(-5deg);
     }
 
     .btn-whatsapp {
@@ -277,7 +271,7 @@
     }
 
     .btn-portfolio {
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        background: #6366f1;
         box-shadow: 0 4px 16px rgba(99,102,241,0.3);
     }
     .btn-portfolio:hover {
