@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MissionController;
 use App\Http\Controllers\Admin\PortofolioController as AdminPortofolioController;
+use App\Http\Controllers\Admin\ServicePortfolioController;
 use App\Http\Controllers\Admin\SubsidiaryController;
 use App\Http\Controllers\Admin\TeamMemberController as AdminTeamMemberController;
 use App\Http\Controllers\Admin\VisionController;
@@ -65,6 +66,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portofolios', AdminPortofolioController::class);
+    Route::resource('service-portfolios', ServicePortfolioController::class);
+    Route::delete('service-portfolio-images/{image}', [ServicePortfolioController::class, 'destroyImage'])->name('service-portfolios.images.destroy');
     Route::resource('business-sectors', AdminBusinessSectorController::class);
     Route::resource('subsidiaries', SubsidiaryController::class);
     Route::resource('team-members', AdminTeamMemberController::class);

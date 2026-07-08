@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ServicePortfolio;
 use App\Models\Subsidiary;
 use Illuminate\View\View;
 
@@ -20,6 +21,12 @@ class BusinessSectorController extends Controller
     {
         $brand = Subsidiary::with('sector')->findOrFail($id);
 
-        return view('business-sectors.show', compact('brand'));
+        $portfolios = ServicePortfolio::with('images')
+            ->where('subsidiary_id', $brand->id)
+            ->where('is_active', true)
+            ->orderBy('order')
+            ->get();
+
+        return view('business-sectors.show', compact('brand', 'portfolios'));
     }
 }

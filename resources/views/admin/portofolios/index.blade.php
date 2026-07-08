@@ -1,10 +1,10 @@
 @extends('admin.layouts.admin')
 
-@section('title', 'Portofolio - Admin SAGIA')
+@section('title', 'Portofolio SAGIA - Admin SAGIA')
 
 @section('content')
     <div class="flex items-center justify-between mb-6">
-        <h1 class="text-2xl font-bold text-gray-800">Portofolio</h1>
+        <h1 class="text-2xl font-bold text-gray-800">Portofolio SAGIA</h1>
         <a href="{{ route('admin.portofolios.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-all duration-200 hover:shadow-md active:scale-[0.98]">+ Tambah Portofolio</a>
     </div>
 

@@ -1,11 +1,11 @@
 @extends('admin.layouts.admin')
 
-@section('title', 'Edit Portofolio - Admin SAGIA')
+@section('title', 'Edit Portofolio SAGIA - Admin SAGIA')
 
 @section('content')
     <div class="mb-6">
         <a href="{{ route('admin.portofolios.index') }}" class="text-blue-600 hover:underline">&larr; Kembali</a>
-        <h1 class="text-2xl font-bold text-gray-800 mt-2">Edit Portofolio</h1>
+        <h1 class="text-2xl font-bold text-gray-800 mt-2">Edit Portofolio SAGIA</h1>
     </div>
 
     <div class="bg-white rounded-lg shadow p-6 max-w-2xl">

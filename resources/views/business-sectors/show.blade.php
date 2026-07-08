@@ -274,6 +274,184 @@
         width: 20px; height: 20px;
     }
 
+    .btn-portfolio {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.9rem 2rem;
+        border-radius: 9999px;
+        font-size: 0.95rem; font-weight: 600;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 4px 16px rgba(99,102,241,0.3);
+    }
+    .btn-portfolio:hover {
+        transform: scale(1.04) translateY(-1px);
+        box-shadow: 0 8px 28px rgba(99,102,241,0.45);
+    }
+    .btn-portfolio svg {
+        width: 18px; height: 18px;
+    }
+
+    /* ── Modal ── */
+    .modal-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        z-index: 9999;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(4px);
+        align-items: center; justify-content: center;
+        padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+        background: #fff;
+        border-radius: 1.25rem;
+        max-width: 900px; width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        padding: 2rem;
+        box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+        position: relative;
+    }
+    .modal-close {
+        position: absolute; top: 1rem; right: 1rem;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        border: none;
+        background: var(--secondary);
+        color: var(--fg);
+        font-size: 1.25rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s;
+    }
+    .modal-close:hover { background: #e0e0e8; }
+    .modal-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.4rem; font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-right: 2rem;
+    }
+
+    /* ── Portfolio list in modal ── */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    .portfolio-card {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .portfolio-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .portfolio-card img {
+        width: 100%; height: 150px;
+        object-fit: cover;
+    }
+    .portfolio-card-body {
+        padding: 0.75rem;
+    }
+    .portfolio-card-body p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ── Portfolio detail ── */
+    .portfolio-detail { display: none; }
+    .portfolio-detail.active { display: block; }
+    .portfolio-detail img {
+        width: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .portfolio-detail img:hover {
+        transform: scale(1.01);
+    }
+    .portfolio-detail p {
+        margin-top: 1rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--fg);
+    }
+    .portfolio-back {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+        cursor: pointer;
+        font-size: 0.9rem; font-weight: 500;
+        border: none; background: none;
+        padding: 0;
+    }
+    .portfolio-back:hover { text-decoration: underline; }
+
+    /* ── Lightbox ── */
+    .lightbox {
+        display: none;
+        position: fixed; inset: 0;
+        z-index: 99999;
+        background: rgba(0,0,0,0.9);
+        align-items: center; justify-content: center;
+        padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 0.5rem;
+    }
+    .lightbox-nav {
+        position: absolute;
+        top: 50%; transform: translateY(-50%);
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s;
+    }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+    .lightbox-close {
+        position: absolute; top: 1rem; right: 1rem;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        font-size: 1.5rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-counter {
+        position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+        color: rgba(255,255,255,0.7);
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
     /* ------------------------------------------------------------------ */
     /*  Responsive                                                         */
     /* ------------------------------------------------------------------ */
@@ -377,6 +555,13 @@
 
             {{-- CTA --}}
             <div class="cta-wrap" data-animate>
+                @if($portfolios->isNotEmpty())
+                    <button onclick="openPortfolioModal()"
+                            class="btn-portfolio">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        Lihat Portofolio
+                    </button>
+                @endif
                 @if($brand->website_url)
                     <a href="{{ $brand->website_url }}"
                        target="_blank" rel="noopener noreferrer"
@@ -428,6 +613,13 @@
             </div>
 
             <div class="cta-wrap" data-animate>
+                @if($portfolios->isNotEmpty())
+                    <button onclick="openPortfolioModal()"
+                            class="btn-portfolio">
+                        <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        Lihat Portofolio
+                    </button>
+                @endif
                 @if($brand->website_url)
                     <a href="{{ $brand->website_url }}"
                        target="_blank" rel="noopener noreferrer"
@@ -448,6 +640,119 @@
         @endif
     </div>
 </section>
+
+{{-- Modal Portofolio --}}
+<div class="modal-overlay" id="portfolioModal" onclick="if(event.target===this)closePortfolioModal()">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closePortfolioModal()">&times;</button>
+        <h2 class="modal-title">Portofolio {{ $brand->name }}</h2>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+            @foreach ($portfolios as $index => $pf)
+                <div class="portfolio-card" onclick="showPortfolioDetail({{ $index }})">
+                    @if ($pf->main_image_path)
+                        <img src="{{ asset('storage/' . $pf->main_image_path) }}" alt="">
+                    @endif
+                    <div class="portfolio-card-body">
+                        <p>{{ Str::limit($pf->description, 100) }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        @foreach ($portfolios as $index => $pf)
+            <div class="portfolio-detail" id="portfolioDetail{{ $index }}">
+                <button class="portfolio-back" onclick="showPortfolioGrid()">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                    Kembali
+                </button>
+                @if ($pf->main_image_path)
+                    <img src="{{ asset('storage/' . $pf->main_image_path) }}"
+                         alt=""
+                         onclick="openLightbox({{ $index }})"
+                         style="cursor:pointer">
+                @endif
+                @if ($pf->description)
+                    <p>{{ $pf->description }}</p>
+                @endif
+            </div>
+        @endforeach
+    </div>
+</div>
+
+{{-- Lightbox --}}
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)">&#8249;</button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)">&#8250;</button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<script>
+var portfolios = @json($portfolios->map(fn($pf) => [
+    'main_image' => $pf->main_image_path ? asset('storage/' . $pf->main_image_path) : null,
+    'images' => $pf->images->map(fn($img) => asset('storage/' . $img->image_path))->toArray(),
+])->values());
+
+var currentPortfolioIndex = 0;
+var currentLightboxIndex = 0;
+var lightboxImages = [];
+
+function openPortfolioModal() {
+    document.getElementById('portfolioModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closePortfolioModal() {
+    document.getElementById('portfolioModal').classList.remove('open');
+    document.body.style.overflow = '';
+    showPortfolioGrid();
+}
+
+function showPortfolioGrid() {
+    document.querySelectorAll('.portfolio-detail').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('portfolioGrid').style.display = 'grid';
+}
+
+function showPortfolioDetail(index) {
+    document.getElementById('portfolioGrid').style.display = 'none';
+    document.querySelectorAll('.portfolio-detail').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('portfolioDetail' + index).classList.add('active');
+    currentPortfolioIndex = index;
+}
+
+function openLightbox(portfolioIndex) {
+    var pf = portfolios[portfolioIndex];
+    var images = [];
+    if (pf.main_image) images.push(pf.main_image);
+    pf.images.forEach(function(img) { images.push(img); });
+    lightboxImages = images;
+    currentLightboxIndex = 0;
+    currentPortfolioIndex = portfolioIndex;
+    showLightboxImage();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+function showLightboxImage() {
+    if (lightboxImages.length === 0) return;
+    document.getElementById('lightboxImg').src = lightboxImages[currentLightboxIndex];
+    document.getElementById('lightboxCounter').textContent = (currentLightboxIndex + 1) + ' / ' + lightboxImages.length;
+}
+
+function changeLightbox(direction) {
+    currentLightboxIndex += direction;
+    if (currentLightboxIndex < 0) currentLightboxIndex = lightboxImages.length - 1;
+    if (currentLightboxIndex >= lightboxImages.length) currentLightboxIndex = 0;
+    showLightboxImage();
+}
+</script>
 
 @endsection
 
