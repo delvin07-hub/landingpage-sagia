@@ -237,6 +237,7 @@
         padding: 0.9rem 2.2rem;
         border-radius: 9999px;
         font-size: 0.95rem; font-weight: 600;
+        line-height: 1;
         color: #fff;
         border: none;
         cursor: pointer;
