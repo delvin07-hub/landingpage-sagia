@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Portofolio extends Model
 {
@@ -10,7 +11,6 @@ class Portofolio extends Model
         'title',
         'slug',
         'description',
-        'content',
         'image_path',
         'is_active',
         'order',
@@ -21,5 +21,10 @@ class Portofolio extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(PortofolioImage::class);
     }
 }

@@ -66,6 +66,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('portofolios', AdminPortofolioController::class);
+    Route::delete('portofolio-images/{image}', [AdminPortofolioController::class, 'destroyImage'])->name('portofolios.images.destroy');
     Route::resource('service-portfolios', ServicePortfolioController::class);
     Route::delete('service-portfolio-images/{image}', [ServicePortfolioController::class, 'destroyImage'])->name('service-portfolios.images.destroy');
     Route::resource('business-sectors', AdminBusinessSectorController::class);

@@ -15,6 +15,7 @@
                     <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Order</th>
                     <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Judul</th>
                     <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Slug</th>
+                    <th class="text-center px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Galeri</th>
                     <th class="text-center px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Status</th>
                     <th class="text-right px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
                 </tr>
@@ -25,6 +26,7 @@
                         <td class="px-4 py-3.5 text-sm text-gray-600">{{ $item->order }}</td>
                         <td class="px-4 py-3.5 text-sm font-medium text-gray-800">{{ $item->title }}</td>
                         <td class="px-4 py-3.5 text-sm text-gray-400">{{ $item->slug }}</td>
+                        <td class="px-4 py-3.5 text-sm text-center text-gray-600">{{ $item->images_count }} foto</td>
                         <td class="px-4 py-3.5 text-sm text-center">
                             @if ($item->is_active)
                                 <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2.5 py-1 rounded-full text-xs font-medium">
@@ -49,7 +51,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">
+                        <td colspan="6">
                             <div class="flex flex-col items-center justify-center py-12 text-gray-400">
                                 <svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                                 <p class="text-sm">Belum ada portofolio.</p>

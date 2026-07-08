@@ -18,7 +18,8 @@ class PortofolioController extends Controller
 
     public function show(string $slug): View
     {
-        $portofolio = Portofolio::where('slug', $slug)
+        $portofolio = Portofolio::with('images')
+            ->where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
 

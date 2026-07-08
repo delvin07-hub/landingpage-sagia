@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Portofolio;
+use App\Models\PortofolioImage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,7 @@ class PortofolioController extends Controller
 {
     public function index(): View
     {
-        $portofolios = Portofolio::orderBy('order')->get();
+        $portofolios = Portofolio::withCount('images')->orderBy('order')->get();
 
         return view('admin.portofolios.index', compact('portofolios'));
     }
@@ -29,8 +30,9 @@ class PortofolioController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'unique:portofolios,slug'],
             'description' => ['nullable', 'string'],
-            'content' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'gallery_images' => ['nullable', 'array'],
+            'gallery_images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'is_active' => ['boolean'],
             'order' => ['integer', 'min:0'],
         ]);
@@ -41,7 +43,17 @@ class PortofolioController extends Controller
             $data['image_path'] = $request->file('image')->store('portofolios', 'public');
         }
 
-        Portofolio::create($data);
+        $portofolio = Portofolio::create($data);
+
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $i => $file) {
+                $path = $file->store('portofolios/gallery', 'public');
+                $portofolio->images()->create([
+                    'image_path' => $path,
+                    'order' => $i,
+                ]);
+            }
+        }
 
         return redirect()->route('admin.portofolios.index')
             ->with('success', 'Portofolio berhasil ditambahkan.');
@@ -49,6 +61,8 @@ class PortofolioController extends Controller
 
     public function edit(Portofolio $portofolio): View
     {
+        $portofolio->load('images');
+
         return view('admin.portofolios.edit', compact('portofolio'));
     }
 
@@ -58,8 +72,9 @@ class PortofolioController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['required', 'string', 'max:255', 'unique:portofolios,slug,'.$portofolio->id],
             'description' => ['nullable', 'string'],
-            'content' => ['nullable', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'gallery_images' => ['nullable', 'array'],
+            'gallery_images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'is_active' => ['boolean'],
             'order' => ['integer', 'min:0'],
         ]);
@@ -75,6 +90,16 @@ class PortofolioController extends Controller
 
         $portofolio->update($data);
 
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $i => $file) {
+                $path = $file->store('portofolios/gallery', 'public');
+                $portofolio->images()->create([
+                    'image_path' => $path,
+                    'order' => $i,
+                ]);
+            }
+        }
+
         return redirect()->route('admin.portofolios.index')
             ->with('success', 'Portofolio berhasil diperbarui.');
     }
@@ -85,9 +110,22 @@ class PortofolioController extends Controller
             Storage::disk('public')->delete($portofolio->image_path);
         }
 
+        foreach ($portofolio->images as $image) {
+            Storage::disk('public')->delete($image->image_path);
+        }
+
+        $portofolio->images()->delete();
         $portofolio->delete();
 
         return redirect()->route('admin.portofolios.index')
             ->with('success', 'Portofolio berhasil dihapus.');
+    }
+
+    public function destroyImage(PortofolioImage $image): RedirectResponse
+    {
+        Storage::disk('public')->delete($image->image_path);
+        $image->delete();
+
+        return back()->with('success', 'Gambar berhasil dihapus.');
     }
 }

@@ -27,27 +27,45 @@
 
             <div class="mb-4">
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                <input type="hidden" name="description" id="description" value="{{ old('description', $portofolio->description) }}">
-                <trix-editor input="description" class="trix-content @error('description') border-red-500 @enderror"></trix-editor>
+                <textarea name="description" id="description" rows="4" class="w-full px-3 py-2 border rounded-md @error('description') border-red-500 @enderror">{{ old('description', $portofolio->description) }}</textarea>
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="mb-4">
-                <label for="content" class="block text-sm font-medium text-gray-700 mb-1">Konten</label>
-                <input type="hidden" name="content" id="content" value="{{ old('content', $portofolio->content) }}">
-                <trix-editor input="content" class="trix-content @error('content') border-red-500 @enderror"></trix-editor>
-                @error('content') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <label class="block text-sm font-medium text-gray-700 mb-1">Gambar Utama</label>
+                @if ($portofolio->image_path)
+                    <div class="mb-2">
+                        <img src="{{ asset('storage/' . $portofolio->image_path) }}" alt="" class="h-32 rounded object-cover">
+                    </div>
+                @endif
+                <input type="file" name="image" id="image" accept="image/*" class="w-full @error('image') border-red-500 @enderror">
+                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="mb-4">
-                <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Gambar</label>
-                @if ($portofolio->image_path)
-                    <div class="mb-2">
-                        <img src="{{ asset('storage/' . $portofolio->image_path) }}" alt="" class="h-32 rounded">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Foto Galeri</label>
+
+                @if ($portofolio->images->isNotEmpty())
+                    <div class="flex flex-wrap gap-3 mb-3">
+                        @foreach ($portofolio->images as $img)
+                            <div class="relative group">
+                                <img src="{{ asset('storage/' . $img->image_path) }}" alt="" class="h-24 w-24 rounded object-cover border">
+                                <form method="POST" action="{{ route('portofolios.images.destroy', $img) }}" class="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-red-700" onclick="return confirm('Hapus gambar ini?')">&times;</button>
+                                </form>
+                            </div>
+                        @endforeach
                     </div>
+                @else
+                    <p class="text-sm text-gray-400 mb-3">Belum ada foto galeri.</p>
                 @endif
-                <input type="file" name="image" id="image" class="w-full @error('image') border-red-500 @enderror">
-                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+
+                <label for="gallery_images" class="block text-sm font-medium text-gray-700 mb-1">Tambah Foto Galeri Baru</label>
+                <input type="file" name="gallery_images[]" id="gallery_images" accept="image/*" multiple class="w-full @error('gallery_images.*') border-red-500 @enderror">
+                <p class="text-xs text-gray-400 mt-1">Pilih beberapa foto sekaligus. Foto baru akan ditambahkan ke galeri.</p>
+                @error('gallery_images.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-4 mb-4">

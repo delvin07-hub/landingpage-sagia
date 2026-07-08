@@ -26,22 +26,21 @@
 
             <div class="mb-4">
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
-                <input type="hidden" name="description" id="description" value="{{ old('description') }}">
-                <trix-editor input="description" class="trix-content @error('description') border-red-500 @enderror"></trix-editor>
+                <textarea name="description" id="description" rows="4" class="w-full px-3 py-2 border rounded-md @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="mb-4">
-                <label for="content" class="block text-sm font-medium text-gray-700 mb-1">Konten</label>
-                <input type="hidden" name="content" id="content" value="{{ old('content') }}">
-                <trix-editor input="content" class="trix-content @error('content') border-red-500 @enderror"></trix-editor>
-                @error('content') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Gambar Utama</label>
+                <input type="file" name="image" id="image" accept="image/*" class="w-full @error('image') border-red-500 @enderror">
+                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="mb-4">
-                <label for="image" class="block text-sm font-medium text-gray-700 mb-1">Gambar</label>
-                <input type="file" name="image" id="image" class="w-full @error('image') border-red-500 @enderror">
-                @error('image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                <label for="gallery_images" class="block text-sm font-medium text-gray-700 mb-1">Foto Galeri (bisa pilih banyak)</label>
+                <input type="file" name="gallery_images[]" id="gallery_images" accept="image/*" multiple class="w-full @error('gallery_images.*') border-red-500 @enderror">
+                <p class="text-xs text-gray-400 mt-1">Pilih beberapa foto sekaligus.</p>
+                @error('gallery_images.*') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="grid grid-cols-2 gap-4 mb-4">

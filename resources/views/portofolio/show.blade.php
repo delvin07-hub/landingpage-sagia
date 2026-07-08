@@ -55,8 +55,46 @@
         background: var(--secondary); border-radius: 0.5rem;
         font-style: italic; color: var(--muted);
     }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    .gallery-grid img {
+        width: 100%; aspect-ratio: 4/3; object-fit: cover;
+        border-radius: 0.75rem; cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery-grid img:hover {
+        transform: scale(1.03);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .lightbox-overlay {
+        position: fixed; inset: 0; z-index: 9999;
+        background: rgba(0,0,0,0.85);
+        display: none; align-items: center; justify-content: center;
+        padding: 2rem; cursor: pointer;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-overlay img {
+        max-width: 90vw; max-height: 90vh; border-radius: 0.75rem;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+        cursor: default;
+    }
+    .lightbox-close {
+        position: absolute; top: 1.5rem; right: 1.5rem;
+        color: #fff; font-size: 2rem; cursor: pointer;
+        width: 48px; height: 48px; display: flex;
+        align-items: center; justify-content: center;
+        border-radius: 50%; background: rgba(255,255,255,0.15);
+        transition: background 0.2s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
 </style>
-@endsection
+@endSection
 
 @section('content')
 
@@ -85,16 +123,47 @@
 
         @if($portofolio->description)
             <div class="porto-detail-body" data-animate style="transition-delay:0.3s">
-                <div style="font-size:1.125rem;color:var(--muted)">{!! strip_tags($portofolio->description, '<p><br><strong><em><b><i><u><a><ul><ol><li><h2><h3><h4><blockquote><pre><code><span><img>') !!}</div>
+                <div style="font-size:1.125rem;color:var(--muted)">{{ $portofolio->description }}</div>
             </div>
         @endif
 
-        @if($portofolio->content)
-            <div class="porto-detail-body" data-animate style="transition-delay:0.35s">
-                {!! strip_tags($portofolio->content, '<p><br><strong><em><b><i><u><a><ul><ol><li><h2><h3><h4><blockquote><pre><code><span><img><figure><figcaption><div>') !!}
+        @if($portofolio->images->isNotEmpty())
+            <div data-animate style="transition-delay:0.35s;margin-top:3rem">
+                <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:0.25rem">Galeri Foto</h2>
+                <div class="gallery-grid">
+                    @foreach ($portofolio->images as $img)
+                        <img src="{{ asset('storage/' . $img->image_path) }}"
+                             alt="Foto {{ $portofolio->title }}"
+                             loading="lazy"
+                             onclick="openLightbox(this.src)">
+                    @endforeach
+                </div>
             </div>
         @endif
     </div>
 </section>
 
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+    if (e.target !== e.currentTarget && e.target.className !== 'lightbox-close') return;
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+</script>
 @endsection
