@@ -24,27 +24,6 @@
             </div>
 
             <div class="mb-4">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Foto Utama</label>
-                <div class="upload-zone-single relative flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 transition-all duration-200 @error('main_image') border-red-400 @enderror"
-                     onclick="document.getElementById('main_image').click()"
-                     ondragover="event.preventDefault(); this.classList.add('border-blue-500', 'bg-blue-50')"
-                     ondragleave="this.classList.remove('border-blue-500', 'bg-blue-50')"
-                     ondrop="event.preventDefault(); this.classList.remove('border-blue-500', 'bg-blue-50'); document.getElementById('main_image').files=event.dataTransfer.files; previewSingleImage(event.dataTransfer.files[0]);">
-                    <div id="single-preview" class="hidden mb-3">
-                        <img src="" alt="preview" class="h-40 w-full object-cover rounded-lg border">
-                    </div>
-                    <div id="single-placeholder" class="flex flex-col items-center text-gray-400">
-                        <svg class="w-10 h-10 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <p class="text-sm">Klik atau seret gambar ke sini</p>
-                        <p class="text-xs mt-1">JPEG, PNG, WebP. Maks. 5 MB</p>
-                    </div>
-                    <button type="button" id="single-remove" class="hidden mt-2 text-xs text-red-600 hover:text-red-700 font-medium" onclick="removeSingleImage()">Hapus</button>
-                </div>
-                <input type="file" name="main_image" id="main_image" accept="image/*" class="hidden" onchange="previewSingleImage(this.files[0])">
-                @error('main_image') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-            </div>
-
-            <div class="mb-4">
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" id="description" rows="4" class="w-full px-3 py-2 border rounded-md @error('description') border-red-500 @enderror">{{ old('description') }}</textarea>
                 @error('description') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
@@ -104,31 +83,6 @@
 
 @section('scripts')
 <script>
-function previewSingleImage(file) {
-    var zone = document.querySelector('.upload-zone-single');
-    var preview = document.getElementById('single-preview');
-    var placeholder = document.getElementById('single-placeholder');
-    var removeBtn = document.getElementById('single-remove');
-    if (!file) { return; }
-    var reader = new FileReader();
-    reader.onload = function(e) {
-        preview.querySelector('img').src = e.target.result;
-        preview.classList.remove('hidden');
-        placeholder.classList.add('hidden');
-        removeBtn.classList.remove('hidden');
-        zone.classList.add('border-blue-400', 'bg-blue-50/30');
-    };
-    reader.readAsDataURL(file);
-}
-function removeSingleImage() {
-    var input = document.getElementById('main_image');
-    input.value = '';
-    document.getElementById('single-preview').classList.add('hidden');
-    document.getElementById('single-placeholder').classList.remove('hidden');
-    document.getElementById('single-remove').classList.add('hidden');
-    var zone = document.querySelector('.upload-zone-single');
-    zone.classList.remove('border-blue-400', 'bg-blue-50/30');
-}
 function previewGalleryImages() {
     var files = document.getElementById('gallery_images').files;
     var container = document.getElementById('gallery-thumbs');

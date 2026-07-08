@@ -14,7 +14,6 @@
                 <tr>
                     <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Order</th>
                     <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Anak Perusahaan</th>
-                    <th class="text-left px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Gambar Utama</th>
                     <th class="text-center px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Galeri</th>
                     <th class="text-center px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Status</th>
                     <th class="text-right px-4 py-3.5 text-sm font-semibold text-gray-500 uppercase tracking-wider">Aksi</th>
@@ -25,13 +24,6 @@
                     <tr class="hover:bg-gray-50 even:bg-gray-50/50 transition-colors duration-150">
                         <td class="px-4 py-3.5 text-sm text-gray-600">{{ $item->order }}</td>
                         <td class="px-4 py-3.5 text-sm font-medium text-gray-800">{{ $item->subsidiary?->name }}</td>
-                        <td class="px-4 py-3.5 text-sm">
-                            @if ($item->main_image_path)
-                                <img src="{{ asset('storage/' . $item->main_image_path) }}" alt="" class="h-12 w-12 rounded object-cover">
-                            @else
-                                <span class="text-gray-400">—</span>
-                            @endif
-                        </td>
                         <td class="px-4 py-3.5 text-sm text-center text-gray-600">{{ $item->images_count ?? 0 }} foto</td>
                         <td class="px-4 py-3.5 text-sm text-center">
                             @if ($item->is_active)
@@ -57,7 +49,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">
+                        <td colspan="5">
                             <div class="flex flex-col items-center justify-center py-12 text-gray-400">
                                 <svg class="w-12 h-12 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                                 <p class="text-sm">Belum ada portofolio layanan.</p>

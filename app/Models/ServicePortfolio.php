@@ -10,7 +10,6 @@ class ServicePortfolio extends Model
 {
     protected $fillable = [
         'subsidiary_id',
-        'main_image_path',
         'description',
         'order',
         'is_active',

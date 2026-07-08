@@ -32,17 +32,12 @@ class ServicePortfolioController extends Controller
         $data = $request->validate([
             'subsidiary_id' => ['required', 'exists:subsidiaries,id'],
             'description' => ['nullable', 'string'],
-            'main_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'gallery_images' => ['nullable', 'array'],
             'gallery_images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'order' => ['integer', 'min:0'],
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
-
-        if ($request->hasFile('main_image')) {
-            $data['main_image_path'] = $request->file('main_image')->store('service-portfolios', 'public');
-        }
 
         $portfolio = ServicePortfolio::create($data);
 
@@ -71,20 +66,12 @@ class ServicePortfolioController extends Controller
         $data = $request->validate([
             'subsidiary_id' => ['required', 'exists:subsidiaries,id'],
             'description' => ['nullable', 'string'],
-            'main_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'gallery_images' => ['nullable', 'array'],
             'gallery_images.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
             'order' => ['integer', 'min:0'],
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
-
-        if ($request->hasFile('main_image')) {
-            if ($servicePortfolio->main_image_path) {
-                Storage::disk('public')->delete($servicePortfolio->main_image_path);
-            }
-            $data['main_image_path'] = $request->file('main_image')->store('service-portfolios', 'public');
-        }
 
         $servicePortfolio->update($data);
 

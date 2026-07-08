@@ -329,7 +329,8 @@
     }
     .carousel-track {
         display: flex;
-        transition: transform 0.5s ease;
+        transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        will-change: transform;
     }
     .carousel-slide {
         min-width: 100%;
@@ -337,7 +338,7 @@
     }
     .carousel-slide img {
         width: 100%;
-        max-height: 420px;
+        max-height: 360px;
         object-fit: cover;
         display: block;
     }
@@ -352,7 +353,7 @@
     .carousel-nav {
         position: absolute;
         top: 50%; transform: translateY(-50%);
-        width: 40px; height: 40px;
+        width: 44px; height: 44px;
         border-radius: 50%;
         border: none;
         background: rgba(255,255,255,0.8);
