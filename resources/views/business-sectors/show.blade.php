@@ -320,120 +320,76 @@
         padding-right: 2rem;
     }
 
-    /* ── Portfolio list in modal ── */
-    .portfolio-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 1rem;
-    }
-    .portfolio-card {
-        border: 1px solid var(--border);
+    /* ── Carousel ── */
+    .carousel-container {
+        position: relative;
+        overflow: hidden;
         border-radius: 0.75rem;
-        overflow: hidden;
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
+        background: #f5f5f7;
     }
-    .portfolio-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease;
     }
-    .portfolio-card img {
-        width: 100%; height: 150px;
-        object-fit: cover;
+    .carousel-slide {
+        min-width: 100%;
+        flex-shrink: 0;
     }
-    .portfolio-card-body {
-        padding: 0.75rem;
-    }
-    .portfolio-card-body p {
-        font-size: 0.85rem;
-        color: var(--muted);
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-
-    /* ── Portfolio detail ── */
-    .portfolio-detail { display: none; }
-    .portfolio-detail.active { display: block; }
-    .portfolio-detail img {
+    .carousel-slide img {
         width: 100%;
-        max-height: 400px;
+        max-height: 420px;
         object-fit: cover;
-        border-radius: 0.75rem;
-        cursor: pointer;
-        transition: transform 0.2s;
+        display: block;
     }
-    .portfolio-detail img:hover {
-        transform: scale(1.01);
-    }
-    .portfolio-detail p {
-        margin-top: 1rem;
-        font-size: 1rem;
+    .carousel-desc {
+        padding: 1.25rem 1.5rem;
+        background: #fff;
+        font-size: 0.95rem;
         line-height: 1.7;
         color: var(--fg);
+        border-top: 1px solid var(--border);
     }
-    .portfolio-back {
-        display: inline-flex; align-items: center; gap: 0.4rem;
-        margin-bottom: 1rem;
-        color: var(--primary);
-        cursor: pointer;
-        font-size: 0.9rem; font-weight: 500;
-        border: none; background: none;
-        padding: 0;
-    }
-    .portfolio-back:hover { text-decoration: underline; }
-
-    /* ── Lightbox ── */
-    .lightbox {
-        display: none;
-        position: fixed; inset: 0;
-        z-index: 99999;
-        background: rgba(0,0,0,0.9);
-        align-items: center; justify-content: center;
-        padding: 2rem;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-        max-width: 90vw;
-        max-height: 85vh;
-        object-fit: contain;
-        border-radius: 0.5rem;
-    }
-    .lightbox-nav {
+    .carousel-nav {
         position: absolute;
         top: 50%; transform: translateY(-50%);
-        width: 48px; height: 48px;
-        border-radius: 50%;
-        border: none;
-        background: rgba(255,255,255,0.15);
-        color: #fff;
-        font-size: 1.5rem;
-        cursor: pointer;
-        display: flex; align-items: center; justify-content: center;
-        transition: background 0.2s;
-    }
-    .lightbox-nav:hover { background: rgba(255,255,255,0.3); }
-    .lightbox-prev { left: 1rem; }
-    .lightbox-next { right: 1rem; }
-    .lightbox-close {
-        position: absolute; top: 1rem; right: 1rem;
         width: 40px; height: 40px;
         border-radius: 50%;
         border: none;
-        background: rgba(255,255,255,0.15);
-        color: #fff;
-        font-size: 1.5rem;
+        background: rgba(255,255,255,0.8);
+        color: #333;
+        font-size: 1.25rem;
         cursor: pointer;
         display: flex; align-items: center; justify-content: center;
-        transition: background 0.2s;
+        transition: background 0.2s, opacity 0.2s;
+        opacity: 0;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     }
-    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
-    .lightbox-counter {
-        position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
-        color: rgba(255,255,255,0.7);
-        font-size: 0.85rem;
-        font-weight: 500;
+    .carousel-container:hover .carousel-nav { opacity: 1; }
+    .carousel-nav:hover { background: #fff; }
+    .carousel-prev { left: 0.75rem; }
+    .carousel-next { right: 0.75rem; }
+    .carousel-dots {
+        display: flex; justify-content: center; gap: 0.5rem;
+        padding: 0.75rem 0 1.25rem;
+    }
+    .carousel-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        border: none;
+        background: #d1d5db;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+        padding: 0;
+    }
+    .carousel-dot.active {
+        background: #4f46e5;
+        transform: scale(1.3);
+    }
+    .carousel-counter {
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 0.25rem;
     }
 
     /* ------------------------------------------------------------------ */
@@ -625,117 +581,114 @@
     </div>
 </section>
 
-{{-- Modal Portofolio --}}
+@php
+$carouselItems = [];
+foreach ($portfolios as $pf) {
+    foreach ($pf->images as $img) {
+        $carouselItems[] = [
+            'image_url' => asset('storage/' . $img->image_path),
+            'description' => $pf->description,
+        ];
+    }
+}
+@endphp
+
+{{-- Modal Portofolio Carousel --}}
 <div class="modal-overlay" id="portfolioModal" onclick="if(event.target===this)closePortfolioModal()">
     <div class="modal-content">
         <button class="modal-close" onclick="closePortfolioModal()">&times;</button>
         <h2 class="modal-title">Portofolio {{ $brand->name }}</h2>
 
-        <div class="portfolio-grid" id="portfolioGrid">
-            @foreach ($portfolios as $index => $pf)
-                <div class="portfolio-card" onclick="showPortfolioDetail({{ $index }})">
-                    @if ($pf->main_image_path)
-                        <img src="{{ asset('storage/' . $pf->main_image_path) }}" alt="">
-                    @endif
-                    <div class="portfolio-card-body">
-                        <p>{{ Str::limit($pf->description, 100) }}</p>
-                    </div>
+        @if ($carouselItems)
+            <div class="carousel-container" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    @foreach ($carouselItems as $item)
+                        <div class="carousel-slide">
+                            <img src="{{ $item['image_url'] }}" alt="" loading="lazy">
+                            <div class="carousel-desc">{{ $item['description'] }}</div>
+                        </div>
+                    @endforeach
                 </div>
-            @endforeach
-        </div>
-
-        @foreach ($portfolios as $index => $pf)
-            <div class="portfolio-detail" id="portfolioDetail{{ $index }}">
-                <button class="portfolio-back" onclick="showPortfolioGrid()">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                    Kembali
-                </button>
-                @if ($pf->main_image_path)
-                    <img src="{{ asset('storage/' . $pf->main_image_path) }}"
-                         alt=""
-                         onclick="openLightbox({{ $index }})"
-                         style="cursor:pointer">
-                @endif
-                @if ($pf->description)
-                    <p>{{ $pf->description }}</p>
-                @endif
+                <button class="carousel-nav carousel-prev" onclick="prevSlide()" aria-label="Sebelumnya">&#8249;</button>
+                <button class="carousel-nav carousel-next" onclick="nextSlide()" aria-label="Selanjutnya">&#8250;</button>
             </div>
-        @endforeach
+            <div class="carousel-dots" id="carouselDots"></div>
+            <div class="carousel-counter" id="carouselCounter"></div>
+        @else
+            <p class="text-gray-400 text-center py-8">Belum ada portofolio.</p>
+        @endif
     </div>
 </div>
 
-{{-- Lightbox --}}
-<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)">&#8249;</button>
-    <img id="lightboxImg" src="" alt="">
-    <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)">&#8250;</button>
-    <div class="lightbox-counter" id="lightboxCounter"></div>
-</div>
-
 <script>
-var portfolios = @json($portfolios->map(fn($pf) => [
-    'main_image' => $pf->main_image_path ? asset('storage/' . $pf->main_image_path) : null,
-    'images' => $pf->images->map(fn($img) => asset('storage/' . $img->image_path))->toArray(),
-])->values());
+var items = @json($carouselItems);
+var current = 0;
+var timer = null;
+var track = document.getElementById('carouselTrack');
+var dots = document.getElementById('carouselDots');
+var counter = document.getElementById('carouselCounter');
+var container = document.getElementById('carousel');
 
-var currentPortfolioIndex = 0;
-var currentLightboxIndex = 0;
-var lightboxImages = [];
+function renderDots() {
+    if (!dots) return;
+    dots.innerHTML = '';
+    items.forEach(function(_, i) {
+        var dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === current ? ' active' : '');
+        dot.onclick = function() { goToSlide(i); };
+        dots.appendChild(dot);
+    });
+}
+
+function goToSlide(index) {
+    if (!track || items.length === 0) return;
+    current = index;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    if (counter) counter.textContent = (current + 1) + ' / ' + items.length;
+    var allDots = (dots ? dots.querySelectorAll('.carousel-dot') : []);
+    allDots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
+}
+
+function nextSlide() {
+    if (items.length === 0) return;
+    goToSlide((current + 1) % items.length);
+}
+
+function prevSlide() {
+    if (items.length === 0) return;
+    goToSlide((current - 1 + items.length) % items.length);
+}
+
+function startAutoPlay() {
+    if (items.length < 2) return;
+    stopAutoPlay();
+    timer = setInterval(nextSlide, 3000);
+}
+
+function stopAutoPlay() {
+    if (timer) { clearInterval(timer); timer = null; }
+}
 
 function openPortfolioModal() {
     document.getElementById('portfolioModal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    goToSlide(0);
+    renderDots();
+    startAutoPlay();
 }
 
 function closePortfolioModal() {
     document.getElementById('portfolioModal').classList.remove('open');
     document.body.style.overflow = '';
-    showPortfolioGrid();
+    stopAutoPlay();
 }
 
-function showPortfolioGrid() {
-    document.querySelectorAll('.portfolio-detail').forEach(function(el) { el.classList.remove('active'); });
-    document.getElementById('portfolioGrid').style.display = 'grid';
+if (container) {
+    container.addEventListener('mouseenter', stopAutoPlay);
+    container.addEventListener('mouseleave', startAutoPlay);
 }
 
-function showPortfolioDetail(index) {
-    document.getElementById('portfolioGrid').style.display = 'none';
-    document.querySelectorAll('.portfolio-detail').forEach(function(el) { el.classList.remove('active'); });
-    document.getElementById('portfolioDetail' + index).classList.add('active');
-    currentPortfolioIndex = index;
-}
-
-function openLightbox(portfolioIndex) {
-    var pf = portfolios[portfolioIndex];
-    var images = [];
-    if (pf.main_image) images.push(pf.main_image);
-    pf.images.forEach(function(img) { images.push(img); });
-    lightboxImages = images;
-    currentLightboxIndex = 0;
-    currentPortfolioIndex = portfolioIndex;
-    showLightboxImage();
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-}
-
-function showLightboxImage() {
-    if (lightboxImages.length === 0) return;
-    document.getElementById('lightboxImg').src = lightboxImages[currentLightboxIndex];
-    document.getElementById('lightboxCounter').textContent = (currentLightboxIndex + 1) + ' / ' + lightboxImages.length;
-}
-
-function changeLightbox(direction) {
-    currentLightboxIndex += direction;
-    if (currentLightboxIndex < 0) currentLightboxIndex = lightboxImages.length - 1;
-    if (currentLightboxIndex >= lightboxImages.length) currentLightboxIndex = 0;
-    showLightboxImage();
-}
+if (items.length > 0) { renderDots(); goToSlide(0); }
 </script>
 
 @endsection
