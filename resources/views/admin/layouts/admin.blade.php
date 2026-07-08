@@ -97,12 +97,6 @@
                     <span>Company Profile</span>
                 </a>
 
-                <a href="{{ route('admin.business-sectors.index') }}"
-                    class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-md {{ request()->routeIs('admin.business-sectors.*') ? 'active' : 'hover:bg-gray-800' }}">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span>Bidang Bisnis</span>
-                </a>
-
                 <a href="{{ route('admin.subsidiaries.index') }}"
                     class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-md {{ request()->routeIs('admin.subsidiaries.*') ? 'active' : 'hover:bg-gray-800' }}">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>

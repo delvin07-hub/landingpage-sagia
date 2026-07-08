@@ -8,6 +8,25 @@
         <h1 class="text-2xl font-bold text-gray-800 mt-2">Edit Portofolio Layanan</h1>
     </div>
 
+    {{-- Existing gallery images -- outside form to avoid nested forms --}}
+    @if ($servicePortfolio->images->isNotEmpty())
+        <div class="bg-white rounded-lg shadow p-6 max-w-2xl mb-6">
+            <h2 class="text-sm font-semibold text-gray-700 mb-3">Foto Galeri Tersimpan ({{ $servicePortfolio->images->count() }})</h2>
+            <div class="grid grid-cols-4 gap-3">
+                @foreach ($servicePortfolio->images as $img)
+                    <div class="relative group">
+                        <img src="{{ asset('storage/' . $img->image_path) }}" alt="" class="h-28 w-full object-cover rounded-lg border shadow-sm group-hover:shadow-md transition-shadow">
+                        <form method="POST" action="{{ route('admin.service-portfolios.images.destroy', $img) }}" onsubmit="return confirm('Hapus gambar ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="absolute top-1.5 right-1.5 bg-white/80 hover:bg-red-600 text-gray-600 hover:text-white rounded-full w-6 h-6 flex items-center justify-center text-xs shadow transition-all duration-200">&times;</button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     <div class="bg-white rounded-lg shadow p-6 max-w-2xl">
         <form method="POST" action="{{ route('admin.service-portfolios.update', $servicePortfolio) }}" enctype="multipart/form-data" data-loading>
             @csrf
@@ -31,25 +50,7 @@
             </div>
 
             <div class="mb-4">
-                <label class="block text-sm font-medium text-gray-700 mb-1">Foto Galeri</label>
-
-                @if ($servicePortfolio->images->isNotEmpty())
-                    <div class="mb-4">
-                        <p class="text-sm text-gray-500 mb-2">{{ $servicePortfolio->images->count() }} foto tersimpan</p>
-                        <div class="grid grid-cols-4 gap-3">
-                            @foreach ($servicePortfolio->images as $img)
-                                <div class="relative group">
-                                    <img src="{{ asset('storage/' . $img->image_path) }}" alt="" class="h-28 w-full object-cover rounded-lg border shadow-sm group-hover:shadow-md transition-shadow">
-                                    <form method="POST" action="{{ route('admin.service-portfolios.images.destroy', $img) }}" onsubmit="return confirm('Hapus gambar ini?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="absolute top-1.5 right-1.5 bg-white/80 hover:bg-red-600 text-gray-600 hover:text-white rounded-full w-6 h-6 flex items-center justify-center text-xs shadow transition-all duration-200">&times;</button>
-                                    </form>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
+                <label class="block text-sm font-medium text-gray-700 mb-1">Tambah Foto Galeri Baru</label>
 
                 <div class="upload-zone-gallery relative flex flex-col items-center justify-center border-2 border-dashed border-gray-300 rounded-lg p-6 cursor-pointer hover:border-blue-400 hover:bg-blue-50/30 transition-all duration-200 @error('gallery_images.*') border-red-400 @enderror"
                      onclick="document.getElementById('gallery_images').click()"

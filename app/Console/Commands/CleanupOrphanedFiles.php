@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Models\BusinessSector;
 use App\Models\CompanyProfile;
 use App\Models\Portofolio;
 use App\Models\Subsidiary;
@@ -29,9 +28,6 @@ class CleanupOrphanedFiles extends Command
         CompanyProfile::whereNotNull('about_image_path')->each(fn ($m) => $referenced->push($m->about_image_path));
 
         Subsidiary::whereNotNull('logo_path')->each(fn ($m) => $referenced->push($m->logo_path));
-
-        BusinessSector::whereNotNull('image_path')->each(fn ($m) => $referenced->push($m->image_path));
-        BusinessSector::whereNotNull('icon_path')->each(fn ($m) => $referenced->push($m->icon_path));
 
         $referenced = $referenced->unique()->values();
 

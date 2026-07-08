@@ -19,7 +19,7 @@ class BusinessSectorController extends Controller
 
     public function show($id): View
     {
-        $brand = Subsidiary::with('sector')->findOrFail($id);
+        $brand = Subsidiary::findOrFail($id);
 
         $portfolios = ServicePortfolio::with('images')
             ->where('subsidiary_id', $brand->id)

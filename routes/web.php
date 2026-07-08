@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\AboutController;
-use App\Http\Controllers\Admin\BusinessSectorController as AdminBusinessSectorController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -69,7 +68,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('portofolio-images/{image}', [AdminPortofolioController::class, 'destroyImage'])->name('portofolios.images.destroy');
     Route::resource('service-portfolios', ServicePortfolioController::class);
     Route::delete('service-portfolio-images/{image}', [ServicePortfolioController::class, 'destroyImage'])->name('service-portfolios.images.destroy');
-    Route::resource('business-sectors', AdminBusinessSectorController::class);
     Route::resource('subsidiaries', SubsidiaryController::class);
     Route::resource('team-members', AdminTeamMemberController::class);
 

@@ -449,12 +449,7 @@
                 @if($brand->tagline)
                     <p class="hero-tagline">{{ $brand->tagline }}</p>
                 @endif
-                @if($brand->sector)
-                    <div class="hero-sector">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        {{ $brand->sector->name }}
-                    </div>
-                @endif
+
             </div>
         </div>
     </div>

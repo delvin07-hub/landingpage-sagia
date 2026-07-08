@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Subsidiary extends Model
 {
     protected $fillable = [
-        'business_sector_id', 'name', 'brand_name', 'tagline',
+        'name', 'brand_name', 'tagline',
         'description', 'content', 'logo_path', 'website_url',
         'contact_email',
         'whatsapp', 'order', 'is_active',
@@ -19,11 +19,6 @@ class Subsidiary extends Model
         return [
             'is_active' => 'boolean',
         ];
-    }
-
-    public function sector()
-    {
-        return $this->belongsTo(BusinessSector::class, 'business_sector_id');
     }
 
     public function servicePortfolios(): HasMany
