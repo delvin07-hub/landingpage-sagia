@@ -230,7 +230,9 @@
         margin-top: 2.5rem;
     }
 
-    .btn {
+    .btn-primary,
+    .btn-whatsapp,
+    .btn-portfolio {
         display: inline-flex; align-items: center; gap: 0.6rem;
         padding: 0.9rem 2rem;
         border-radius: 9999px;
@@ -241,10 +243,14 @@
         text-decoration: none;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .btn:hover {
+    .btn-primary:hover,
+    .btn-whatsapp:hover,
+    .btn-portfolio:hover {
         transform: scale(1.04) translateY(-1px);
     }
-    .btn svg {
+    .btn-primary svg,
+    .btn-whatsapp svg,
+    .btn-portfolio svg {
         width: 18px; height: 18px;
     }
 
@@ -450,7 +456,7 @@
         .content-card { padding: 1.5rem; }
         .deco-icon-row { gap: 1.5rem; flex-wrap: wrap; }
         .cta-wrap { flex-direction: column; align-items: stretch; }
-        .btn { justify-content: center; }
+        .btn-primary, .btn-whatsapp, .btn-portfolio { justify-content: center; }
     }
     @media (max-width: 480px) {
         .hero-logo { max-width: 160px; }
