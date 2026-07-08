@@ -182,7 +182,7 @@
                 }, 3500);
             }
 
-            document.querySelectorAll('form').forEach(function (form) {
+            document.querySelectorAll('form[data-loading]').forEach(function (form) {
                 form.addEventListener('submit', function () {
                     var btn = form.querySelector('button[type="submit"]');
                     if (btn) {

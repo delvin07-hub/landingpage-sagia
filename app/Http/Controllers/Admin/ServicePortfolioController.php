@@ -38,20 +38,20 @@ class ServicePortfolioController extends Controller
             'order' => ['integer', 'min:0'],
         ]);
 
+        $data['is_active'] = $request->boolean('is_active');
+
         if ($request->hasFile('main_image')) {
             $data['main_image_path'] = $request->file('main_image')->store('service-portfolios', 'public');
         }
 
         $portfolio = ServicePortfolio::create($data);
 
-        if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $i => $file) {
-                $path = $file->store('service-portfolios/gallery', 'public');
-                $portfolio->images()->create([
-                    'image_path' => $path,
-                    'order' => $i,
-                ]);
-            }
+        foreach ($request->file('gallery_images', []) as $i => $file) {
+            $path = $file->store('service-portfolios/gallery', 'public');
+            $portfolio->images()->create([
+                'image_path' => $path,
+                'order' => $i,
+            ]);
         }
 
         return redirect()->route('admin.service-portfolios.index')
@@ -77,6 +77,8 @@ class ServicePortfolioController extends Controller
             'order' => ['integer', 'min:0'],
         ]);
 
+        $data['is_active'] = $request->boolean('is_active');
+
         if ($request->hasFile('main_image')) {
             if ($servicePortfolio->main_image_path) {
                 Storage::disk('public')->delete($servicePortfolio->main_image_path);
@@ -86,14 +88,12 @@ class ServicePortfolioController extends Controller
 
         $servicePortfolio->update($data);
 
-        if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $i => $file) {
-                $path = $file->store('service-portfolios/gallery', 'public');
-                $servicePortfolio->images()->create([
-                    'image_path' => $path,
-                    'order' => $i,
-                ]);
-            }
+        foreach ($request->file('gallery_images', []) as $i => $file) {
+            $path = $file->store('service-portfolios/gallery', 'public');
+            $servicePortfolio->images()->create([
+                'image_path' => $path,
+                'order' => $i,
+            ]);
         }
 
         return redirect()->route('admin.service-portfolios.index')

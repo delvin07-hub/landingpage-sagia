@@ -45,14 +45,12 @@ class PortofolioController extends Controller
 
         $portofolio = Portofolio::create($data);
 
-        if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $i => $file) {
-                $path = $file->store('portofolios/gallery', 'public');
-                $portofolio->images()->create([
-                    'image_path' => $path,
-                    'order' => $i,
-                ]);
-            }
+        foreach ($request->file('gallery_images', []) as $i => $file) {
+            $path = $file->store('portofolios/gallery', 'public');
+            $portofolio->images()->create([
+                'image_path' => $path,
+                'order' => $i,
+            ]);
         }
 
         return redirect()->route('admin.portofolios.index')
@@ -90,14 +88,12 @@ class PortofolioController extends Controller
 
         $portofolio->update($data);
 
-        if ($request->hasFile('gallery_images')) {
-            foreach ($request->file('gallery_images') as $i => $file) {
-                $path = $file->store('portofolios/gallery', 'public');
-                $portofolio->images()->create([
-                    'image_path' => $path,
-                    'order' => $i,
-                ]);
-            }
+        foreach ($request->file('gallery_images', []) as $i => $file) {
+            $path = $file->store('portofolios/gallery', 'public');
+            $portofolio->images()->create([
+                'image_path' => $path,
+                'order' => $i,
+            ]);
         }
 
         return redirect()->route('admin.portofolios.index')
