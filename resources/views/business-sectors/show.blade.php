@@ -234,7 +234,7 @@
     .btn-whatsapp,
     .btn-portfolio {
         display: inline-flex; align-items: center; gap: 0.6rem;
-        padding: 0.9rem 2rem;
+        padding: 0.9rem 2.2rem;
         border-radius: 9999px;
         font-size: 0.95rem; font-weight: 600;
         color: #fff;
