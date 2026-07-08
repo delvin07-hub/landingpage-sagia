@@ -338,7 +338,7 @@
     }
     .carousel-slide img {
         width: 100%;
-        max-height: 360px;
+        aspect-ratio: 16 / 9;
         object-fit: cover;
         display: block;
     }
@@ -606,13 +606,13 @@ foreach ($portfolios as $pf) {
                     @foreach ($carouselItems as $item)
                         <div class="carousel-slide">
                             <img src="{{ $item['image_url'] }}" alt="" loading="lazy">
-                            <div class="carousel-desc">{{ $item['description'] }}</div>
                         </div>
                     @endforeach
                 </div>
                 <button class="carousel-nav carousel-prev" onclick="prevSlide()" aria-label="Sebelumnya">&#8249;</button>
                 <button class="carousel-nav carousel-next" onclick="nextSlide()" aria-label="Selanjutnya">&#8250;</button>
             </div>
+            <div class="carousel-desc" id="carouselDesc">{{ $carouselItems[0]['description'] ?? '' }}</div>
             <div class="carousel-dots" id="carouselDots"></div>
             <div class="carousel-counter" id="carouselCounter"></div>
         @else
@@ -645,6 +645,8 @@ function goToSlide(index) {
     if (!track || items.length === 0) return;
     current = index;
     track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    var desc = document.getElementById('carouselDesc');
+    if (desc) desc.textContent = items[current].description;
     if (counter) counter.textContent = (current + 1) + ' / ' + items.length;
     var allDots = (dots ? dots.querySelectorAll('.carousel-dot') : []);
     allDots.forEach(function(d, i) { d.classList.toggle('active', i === current); });
